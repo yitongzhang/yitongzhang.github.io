@@ -21,7 +21,7 @@ function Post() {
         <h1>{post.title}</h1>
         <div dangerouslySetInnerHTML={{ __html: post.html }} />
         {post.author && (
-          <p className="text-small text-muted">
+          <p className="text-caption text-muted">
             This post was written by {post.author} on <time dateTime={post.ymd}>{dayMonthYear(post.ymd)}</time> in {post.location}.
           </p>
         )}

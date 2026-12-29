@@ -10,21 +10,20 @@
   --color-muted: #6b6b6b;
 
   /*
-   * Type scale. These three are the only text sizes: Tailwind's own (text-xl
+   * Type scale. Every piece of text is one of these three styles: Tailwind's own (text-xl
    * and so on) are switched off so nothing drifts from the scale.
    */
   --text-*: initial;
 
-  --text-title: 1.5rem; /* 24px: h1 */
+  --text-title: 1rem; /* 16px semibold: every heading */
   --text-title--line-height: 1.25;
-  --text-title--letter-spacing: -0.02em;
   --text-title--font-weight: 600;
 
-  --text-body: 1.0625rem; /* 17px: everything else. h2 and h3 differ by weight and color, not size */
+  --text-body: 0.875rem; /* 14px: everything else */
   --text-body--line-height: 1.6;
 
-  --text-small: 0.875rem; /* 14px: dates, captions, footer */
-  --text-small--line-height: 1.5;
+  --text-caption: 0.75rem; /* 12px, with text-muted: dates, captions, footer */
+  --text-caption--line-height: 1.5;
 }
 
 /*
@@ -39,19 +38,19 @@
   h1,
   h2,
   h3 {
-    text-wrap: balance;
+    @apply text-title text-balance;
   }
 
   h1 {
-    @apply mt-12 mb-6 text-title;
+    @apply mt-12 mb-6;
   }
 
   h2 {
-    @apply mt-10 mb-1 leading-snug font-semibold;
+    @apply mt-10 mb-1;
   }
 
   h3 {
-    @apply mt-7 mb-1 leading-snug font-semibold text-muted;
+    @apply mt-7 mb-1;
   }
 
   p,
@@ -78,11 +77,11 @@
   }
 
   figcaption {
-    @apply text-small text-muted;
+    @apply text-caption text-muted;
   }
 
   sup {
-    @apply text-small leading-none;
+    @apply text-caption leading-none;
   }
 
   pre {
