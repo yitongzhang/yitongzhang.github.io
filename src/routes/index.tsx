@@ -17,10 +17,10 @@ function Writing() {
     <Page current="/">
       <h1>Writing</h1>
       {posts.map((post) => (
-        <article key={post.permalink} className="group relative">
+        <article key={post.permalink} className="relative">
           <h2>
             {/* after: stretches the title's link over the whole post, so the date and excerpt are clickable too. */}
-            <a href={post.permalink} className="text-ink no-underline group-hover:underline after:absolute after:inset-0">
+            <a href={post.permalink} className="text-ink no-underline after:absolute after:inset-0">
               {post.title}
             </a>
           </h2>
