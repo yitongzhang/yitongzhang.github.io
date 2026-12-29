@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
-import { Subscribe } from '../components/Subscribe'
 import { getPost } from '../lib/content'
 import { seo } from '../lib/seo'
 import { dayMonthYear } from '../lib/site'
@@ -16,17 +15,19 @@ export const Route = createFileRoute('/$slug')({
 function Post() {
   const post = Route.useLoaderData()
   return (
-    <Page>
+    <Page
+      footnote={
+        post.author && (
+          <>
+            This post was written by {post.author} on <time dateTime={post.ymd}>{dayMonthYear(post.ymd)}</time> in {post.location}.
+          </>
+        )
+      }
+    >
       <article>
         <h1>{post.title}</h1>
         <div dangerouslySetInnerHTML={{ __html: post.html }} />
-        {post.author && (
-          <p className="text-caption text-muted">
-            This post was written by {post.author} on <time dateTime={post.ymd}>{dayMonthYear(post.ymd)}</time> in {post.location}.
-          </p>
-        )}
       </article>
-      <Subscribe />
     </Page>
   )
 }

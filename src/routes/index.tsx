@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
-import { Subscribe } from '../components/Subscribe'
 import { getPostList } from '../lib/content'
 import { seo } from '../lib/seo'
 import { monthYear } from '../lib/site'
@@ -28,7 +27,6 @@ function Writing() {
           <time className="text-caption text-muted" dateTime={post.ymd}>{monthYear(post.ymd)}</time>
         </article>
       ))}
-      <Subscribe />
     </Page>
   )
 }
