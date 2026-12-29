@@ -23,8 +23,8 @@
   --text-body: 0.875rem; /* 14px: everything else */
   --text-body--line-height: 1.4;
 
-  --text-caption: 0.875rem; /* 14px, like body: only the gray sets it apart */
-  --text-caption--line-height: 1.4;
+  --text-caption: 0.75rem; /* 12px, with text-muted: dates, captions, footer */
+  --text-caption--line-height: 1.5;
 }
 
 /*
@@ -85,7 +85,7 @@
   }
 
   sup {
-    @apply text-[0.75rem] leading-none; /* full size would run into the line above */
+    @apply text-caption leading-none;
   }
 
   pre {
