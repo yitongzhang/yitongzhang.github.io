@@ -68,9 +68,12 @@
     @apply list-decimal pl-10;
   }
 
+  /* Links take the color of the text around them. Only links in body text are underlined. */
   a {
-    color: LinkText;
     @apply underline;
+  }
+  :is(h1, h2, h3, figcaption, sup, .text-title, .text-caption) a {
+    @apply no-underline;
   }
 
   figure {
