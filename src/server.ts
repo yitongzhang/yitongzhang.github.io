@@ -6,8 +6,10 @@
 //   /log            -> 301 /log/
 //   /log/           -> log/index.html (200)
 //   /feed           -> feed.xml (200)
+//   /2024/02/01/arc-alignment(.html) -> 301 /arc-alignment (posts' old URLs)
 //   /DIARY.html     -> 301 /log/ (old rendered copy of the diary docs)
 import handler from '@tanstack/react-start/server-entry'
+import { postRedirects } from './lib/posts'
 
 interface Env {
   ASSETS: Fetcher
@@ -15,6 +17,7 @@ interface Env {
 
 const REDIRECTS: Record<string, string> = {
   '/DIARY.html': '/log/',
+  ...postRedirects,
 }
 
 const ALIASES: Record<string, string> = {
@@ -34,7 +37,10 @@ export async function serveLegacy(request: Request, env: Env): Promise<Response 
   const path = decodeURIComponent(url.pathname)
 
   const redirect = REDIRECTS[path]
-  if (redirect) return Response.redirect(new URL(redirect, url).toString(), 301)
+  if (redirect) {
+    url.pathname = redirect // keeps the query string, e.g. ?ref= on shared links
+    return Response.redirect(url.toString(), 301)
+  }
 
   const alias = ALIASES[path]
   if (alias) return asset(env, request, alias)

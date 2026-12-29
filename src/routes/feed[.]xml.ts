@@ -2,7 +2,7 @@
 // years: same entry ids, links and timestamps, so feed readers see nothing new.
 // tests/check-feed.mjs compares it against a snapshot of the old feed.
 import { createFileRoute } from '@tanstack/react-router'
-import { feedId, posts } from '../lib/posts'
+import { feedId, feedUrl, posts } from '../lib/posts'
 import { SITE_URL, isoMidnight } from '../lib/site'
 
 const xml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
@@ -14,7 +14,7 @@ export function renderFeed() {
     .sort((a, b) => (a.ymd === b.ymd ? (a.sortKey < b.sortKey ? -1 : 1) : a.ymd < b.ymd ? 1 : -1))
     .slice(0, 10)
   const entries = recent.map((post) => {
-    const url = SITE_URL + post.permalink
+    const url = feedUrl(post)
     const title = xml(post.smartTitle)
     const date = isoMidnight(post.ymd)
     return (
