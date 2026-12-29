@@ -21,10 +21,10 @@ export const Route = createRootRoute({
     ],
     links: [
       ...(import.meta.env.DEV ? [{ rel: 'stylesheet', href: stylesheet }] : []),
-      // An orange dot, 13px wide in the 16px icon and 1px below its middle, which looks level with the tab's text.
+      // An orange dot, 13px wide, centered in the 16px icon.
       // Browsers hold on to icons, so raise v when the dot changes.
-      { rel: 'icon', href: '/favicon.ico?v=3', sizes: '32x32' },
-      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=3', sizes: 'any' },
+      { rel: 'icon', href: '/favicon.ico?v=4', sizes: '32x32' },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=4', sizes: 'any' },
       { rel: 'apple-touch-icon', sizes: '180x180', href: '/img/favicon/apple-touch-icon.png' },
       { rel: 'manifest', href: '/img/favicon/manifest.json' },
       { rel: 'alternate', type: 'application/atom+xml', href: `${SITE_URL}/feed.xml` },
