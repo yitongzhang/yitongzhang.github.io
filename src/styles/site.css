@@ -15,9 +15,9 @@
    */
   --text-*: initial;
 
-  --text-title: 0.875rem; /* 14px semibold: every heading */
+  --text-title: 0.875rem; /* 14px medium: every heading */
   --text-title--line-height: 1.25;
-  --text-title--font-weight: 600;
+  --text-title--font-weight: 500;
 
   --text-body: 0.875rem; /* 14px: everything else */
   --text-body--line-height: 1.6;
