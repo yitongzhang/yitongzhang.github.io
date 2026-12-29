@@ -2,14 +2,14 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
 import { seo } from '../lib/seo'
 
-export const Route = createFileRoute('/about.html')({
-  head: () => seo({ title: 'About', path: '/about.html' }),
+export const Route = createFileRoute('/about')({
+  head: () => seo({ title: 'About', path: '/about' }),
   component: About,
 })
 
 function About() {
   return (
-    <Page current="/about.html">
+    <Page current="/about">
       <h1 className="pageHeader">About Yitong</h1>
       <div className="spacer16" />
       <p>

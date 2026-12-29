@@ -1,7 +1,7 @@
 // Requests every URL the old site served (tests/fixtures/legacy-urls.json) and
 // checks the new site answers the same way: same status, same redirect target,
-// byte-identical files. Posts that have since moved (old_permalink in _posts/)
-// must redirect to their new address, which must load. Usage: node tests/check-urls.mjs [base-url]
+// byte-identical files. Pages that have since moved (/work, /about, and
+// posts with an old_permalink) must redirect to their new address, which must load. Usage: node tests/check-urls.mjs [base-url]
 import { readdirSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 
@@ -9,7 +9,7 @@ const base = (process.argv[2] ?? 'http://localhost:4173').replace(/\/$/, '')
 const { urls } = JSON.parse(readFileSync(new URL('./fixtures/legacy-urls.json', import.meta.url), 'utf8'))
 
 const postsDir = new URL('../_posts/', import.meta.url)
-const moved = new Map()
+const moved = new Map([['/about.html', '/about'], ['/work.html', '/work']])
 for (const file of readdirSync(postsDir)) {
   const source = readFileSync(new URL(file, postsDir), 'utf8')
   const from = source.match(/^old_permalink:\s*(\S+)/m)?.[1]

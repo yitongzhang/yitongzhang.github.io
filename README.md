@@ -11,7 +11,7 @@ Cloudflare Workers. Every page is prerendered to a static file at build time.
 | --- | --- |
 | `_posts/` | Blog posts in Markdown. Each has an explicit `permalink:` of the form `/post-name`; older ones also have an `old_permalink:` that redirects to it. |
 | `_data/` | Site data: work history, navigation, and the diary (`diary.json`, `diary_display.yml`, see `DIARY.md`). |
-| `src/routes/` | Pages. File names map to URLs, e.g. `work[.]html.tsx` is `/work.html`. |
+| `src/routes/` | Pages. File names map to URLs, e.g. `work.tsx` is `/work` and `game[.]html.tsx` is `/game.html`. |
 | `src/lib/` | Markdown pipeline, content loading, feed/SEO helpers, the diary table renderer. |
 | `src/server.ts` | Worker entry: serves files with GitHub Pages' URL rules, then hands off to TanStack Start. |
 | `public/` | Files served as-is: images, fonts, scripts, and `/oldsite/`. |

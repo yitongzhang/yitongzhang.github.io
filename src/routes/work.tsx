@@ -4,16 +4,16 @@ import { getWork } from '../lib/content'
 import { seo } from '../lib/seo'
 import { monthYear } from '../lib/site'
 
-export const Route = createFileRoute('/work.html')({
+export const Route = createFileRoute('/work')({
   loader: () => getWork(),
-  head: () => seo({ title: 'Work', path: '/work.html' }),
+  head: () => seo({ title: 'Work', path: '/work' }),
   component: Work,
 })
 
 function Work() {
   const items = Route.useLoaderData()
   return (
-    <Page current="/work.html">
+    <Page current="/work">
       <h1 className="pageHeader">Work</h1>
       {items.map((item) => (
         <section key={item.name} className="section-wide no-hover-section project-image-wrapper">

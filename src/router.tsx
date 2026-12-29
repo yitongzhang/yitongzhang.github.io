@@ -2,8 +2,8 @@ import { createRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
 import { NotFound } from './components/NotFound'
 
-// Pages whose route is /name.html. Posts are the opposite: their route is /name.
-const HTML_PAGES = new Set(['/about', '/game', '/thanks', '/work'])
+// Pages whose route is still /name.html. For everything else it is /name.
+const HTML_PAGES = new Set(['/game', '/thanks'])
 
 /**
  * The Worker serves each page both with and without .html (src/server.ts), but a
@@ -20,7 +20,7 @@ export function getRouter() {
   return createRouter({
     routeTree,
     scrollRestoration: true,
-    // Legacy URLs mix "/log/" and "/work.html"; keep each exactly as written.
+    // Legacy URLs mix "/log/" and "/game.html"; keep each exactly as written.
     trailingSlash: 'preserve',
     rewrite: {
       input: ({ url }) => {
