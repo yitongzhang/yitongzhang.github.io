@@ -33,7 +33,7 @@
  */
 @layer base {
   body {
-    @apply mx-4 my-2 font-sans text-body text-copy;
+    @apply mx-4 my-2 sm:mt-8 font-sans text-body text-copy;
   }
 
   h1,
