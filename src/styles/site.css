@@ -1,6 +1,59 @@
-/* Blank canvas: browser defaults, plus only what keeps content usable. */
 :root {
   --content-width: 560px;
+
+  /* Type scale. Change sizes here, not on individual elements. */
+  --font-body: system-ui, sans-serif;
+  --text-sm: 0.875rem; /* 14px: dates, captions, footer */
+  --text-base: 1.0625rem; /* 17px: body, h3 */
+  --text-lg: 1.25rem; /* 20px: h2 */
+  --text-xl: 2rem; /* 32px: h1 */
+  --color-text: #1a1a1a;
+  --color-muted: #6b6b6b;
+}
+
+/* Type. Tags carry the hierarchy, so Markdown posts need no classes. */
+body {
+  font: var(--text-base) / 1.6 var(--font-body);
+  color: var(--color-text);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  margin: 3rem 0 1.5rem;
+}
+
+h2 {
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+  margin: 2.5rem 0 0.5rem;
+}
+
+h3 {
+  font-size: var(--text-base);
+  margin: 1.75rem 0 0.25rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1rem;
+}
+
+/* The one role no tag covers: secondary text such as dates and bylines. */
+.text-small,
+figcaption {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-muted);
 }
 
 /* Use through <Container> (src/components/Container.tsx). */

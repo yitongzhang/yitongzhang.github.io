@@ -18,7 +18,7 @@ function Work() {
       {items.map((item) => (
         <section key={item.name}>
           <h2>{item.name}</h2>
-          <p>
+          <p className="text-small">
             {monthYear(String(item.startDate))} to {item.endDate === 'Now' ? 'Today' : monthYear(String(item.endDate))}
           </p>
           <p>{item.description}</p>

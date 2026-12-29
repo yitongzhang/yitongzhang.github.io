@@ -21,7 +21,7 @@ function Writing() {
           <h2>
             <a href={post.permalink}>{post.title}</a>
           </h2>
-          <time dateTime={post.ymd}>{monthYear(post.ymd)}</time>
+          <time className="text-small" dateTime={post.ymd}>{monthYear(post.ymd)}</time>
           <div dangerouslySetInnerHTML={{ __html: post.excerptHtml }} />
         </article>
       ))}
