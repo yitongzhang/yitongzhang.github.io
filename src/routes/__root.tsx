@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Asset, HeadContent, Outlet, Scripts, createRootRoute, useTags } from '@tanstack/react-router'
 import stylesheet from '../styles/site.css?url'
 import inlineStyles from '../styles/site.css?inline'
+import { faviconShift } from '../lib/faviconShift'
 import { SITE_URL } from '../lib/site'
 
 // Browsers that support it fetch a page when its link is hovered or pressed, so
@@ -59,6 +60,7 @@ function Document({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <script dangerouslySetInnerHTML={{ __html: faviconShift }} />
         {import.meta.env.DEV && <Scripts />}
       </body>
     </html>
