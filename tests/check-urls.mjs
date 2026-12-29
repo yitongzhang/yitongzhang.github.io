@@ -19,7 +19,10 @@ for (const file of readdirSync(postsDir)) {
 // The food and workout log and the email list were removed on purpose: their pages go home, the log's assets are gone.
 for (const path of ['/DIARY.html', '/log', '/log/', '/log/index.html', '/thanks', '/thanks.html']) moved.set(path, '/')
 const removed = new Set(['/assets/css/log.css', '/assets/js/log.js', '/assets/js/log-chart.js'])
+// Redrawn on purpose, so it only has to load. The old pages' icons in /img/favicon stay as they were.
+const redrawn = new Set(['/favicon.ico'])
 for (const entry of urls) {
+  if (redrawn.has(entry.path)) entry.sha256 = undefined
   if (removed.has(entry.path)) Object.assign(entry, { status: 404, sha256: undefined })
   const to = moved.get(entry.path)
   if (to) Object.assign(entry, { status: 301, location: to })

@@ -21,11 +21,10 @@ export const Route = createRootRoute({
     ],
     links: [
       ...(import.meta.env.DEV ? [{ rel: 'stylesheet', href: stylesheet }] : []),
-      { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
-      { rel: 'icon', type: 'image/png', href: '/img/favicon/favicon-32x32.png', sizes: '32x32' },
-      { rel: 'icon', type: 'image/png', href: '/img/favicon/favicon-16x16.png', sizes: '16x16' },
+      // A dot in the browsers' default link blue. Tabs show icons 16px wide, where it's as big as the x-height of 12px tab text.
+      { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg', sizes: 'any' },
       { rel: 'apple-touch-icon', sizes: '180x180', href: '/img/favicon/apple-touch-icon.png' },
-      { rel: 'mask-icon', href: '/img/favicon/safari-pinned-tab.svg', color: '#000000' },
       { rel: 'manifest', href: '/img/favicon/manifest.json' },
       { rel: 'alternate', type: 'application/atom+xml', href: `${SITE_URL}/feed.xml` },
     ],
