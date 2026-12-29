@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
-import { MailingList } from '../components/MailingList'
+import { Subscribe } from '../components/Subscribe'
 import { getPostList } from '../lib/content'
 import { seo } from '../lib/seo'
 import { monthYear } from '../lib/site'
@@ -25,7 +25,7 @@ function Writing() {
           <div dangerouslySetInnerHTML={{ __html: post.excerptHtml }} />
         </article>
       ))}
-      <MailingList />
+      <Subscribe />
     </Page>
   )
 }

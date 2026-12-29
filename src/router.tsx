@@ -3,7 +3,7 @@ import { routeTree } from './routeTree.gen'
 import { NotFound } from './components/NotFound'
 
 // Pages whose route is still /name.html. For everything else it is /name.
-const HTML_PAGES = new Set(['/game', '/thanks'])
+const HTML_PAGES = new Set(['/game'])
 
 /**
  * The Worker serves each page both with and without .html (src/server.ts), but a

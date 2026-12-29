@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
-import { MailingList } from '../components/MailingList'
+import { Subscribe } from '../components/Subscribe'
 import { getPost } from '../lib/content'
 import { seo } from '../lib/seo'
 import { dayMonthYear } from '../lib/site'
@@ -26,7 +26,7 @@ function Post() {
           </p>
         )}
       </article>
-      <MailingList />
+      <Subscribe />
     </Page>
   )
 }

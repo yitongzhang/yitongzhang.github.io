@@ -15,7 +15,6 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as GameDothtmlRouteImport } from './routes/game[.]html'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ThanksDothtmlRouteImport } from './routes/thanks[.]html'
 import { Route as WorkRouteImport } from './routes/work'
 
 const IndexRoute = IndexRouteImport.update({
@@ -48,11 +47,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ThanksDothtmlRoute = ThanksDothtmlRouteImport.update({
-  id: '/thanks.html',
-  path: '/thanks.html',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WorkRoute = WorkRouteImport.update({
   id: '/work',
   path: '/work',
@@ -66,7 +60,6 @@ export interface FileRoutesByFullPath {
   '/feed.xml': typeof FeedDotxmlRoute
   '/game.html': typeof GameDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/thanks.html': typeof ThanksDothtmlRoute
   '/work': typeof WorkRoute
 }
 export interface FileRoutesByTo {
@@ -76,7 +69,6 @@ export interface FileRoutesByTo {
   '/feed.xml': typeof FeedDotxmlRoute
   '/game.html': typeof GameDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/thanks.html': typeof ThanksDothtmlRoute
   '/work': typeof WorkRoute
 }
 export interface FileRoutesById {
@@ -87,7 +79,6 @@ export interface FileRoutesById {
   '/feed.xml': typeof FeedDotxmlRoute
   '/game.html': typeof GameDothtmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/thanks.html': typeof ThanksDothtmlRoute
   '/work': typeof WorkRoute
 }
 export interface FileRouteTypes {
@@ -99,7 +90,6 @@ export interface FileRouteTypes {
     | '/feed.xml'
     | '/game.html'
     | '/sitemap.xml'
-    | '/thanks.html'
     | '/work'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -109,7 +99,6 @@ export interface FileRouteTypes {
     | '/feed.xml'
     | '/game.html'
     | '/sitemap.xml'
-    | '/thanks.html'
     | '/work'
   id:
     | '__root__'
@@ -119,7 +108,6 @@ export interface FileRouteTypes {
     | '/feed.xml'
     | '/game.html'
     | '/sitemap.xml'
-    | '/thanks.html'
     | '/work'
   fileRoutesById: FileRoutesById
 }
@@ -130,7 +118,6 @@ export interface RootRouteChildren {
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   GameDothtmlRoute: typeof GameDothtmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  ThanksDothtmlRoute: typeof ThanksDothtmlRoute
   WorkRoute: typeof WorkRoute
 }
 
@@ -178,13 +165,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/thanks.html': {
-      id: '/thanks.html'
-      path: '/thanks.html'
-      fullPath: '/thanks.html'
-      preLoaderRoute: typeof ThanksDothtmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/work': {
       id: '/work'
       path: '/work'
@@ -202,7 +182,6 @@ const rootRouteChildren: RootRouteChildren = {
   FeedDotxmlRoute: FeedDotxmlRoute,
   GameDothtmlRoute: GameDothtmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  ThanksDothtmlRoute: ThanksDothtmlRoute,
   WorkRoute: WorkRoute,
 }
 export const routeTree = rootRouteImport

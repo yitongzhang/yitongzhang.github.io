@@ -16,8 +16,8 @@ for (const file of readdirSync(postsDir)) {
   const to = source.match(/^permalink:\s*(\S+)/m)?.[1]
   if (from) moved.set(from, to).set(from.replace(/\.html$/, ''), to)
 }
-// The food and workout log was removed on purpose: its pages go home, its assets are gone.
-for (const path of ['/DIARY.html', '/log', '/log/', '/log/index.html']) moved.set(path, '/')
+// The food and workout log and the email list were removed on purpose: their pages go home, the log's assets are gone.
+for (const path of ['/DIARY.html', '/log', '/log/', '/log/index.html', '/thanks', '/thanks.html']) moved.set(path, '/')
 const removed = new Set(['/assets/css/log.css', '/assets/js/log.js', '/assets/js/log-chart.js'])
 for (const entry of urls) {
   if (removed.has(entry.path)) Object.assign(entry, { status: 404, sha256: undefined })

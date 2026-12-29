@@ -18,7 +18,7 @@ const oldsitePages = (readdirSync('public/oldsite', { recursive: true }) as stri
   .map((f) => '/' + relative('public', `public/oldsite/${f}`).replaceAll('\\', '/'))
   .sort()
 
-const pages = ['/', '/work', '/about', '/game.html', '/thanks.html', '/feed.xml', '/sitemap.xml', ...postPaths]
+const pages = ['/', '/work', '/about', '/game.html', '/feed.xml', '/sitemap.xml', ...postPaths]
 
 export default defineConfig({
   define: {
