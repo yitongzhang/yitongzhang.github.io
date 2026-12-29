@@ -7,7 +7,7 @@ import { monthYear } from '../lib/site'
 
 export const Route = createFileRoute('/')({
   loader: () => getPostList(),
-  head: () => seo({ title: 'Blog', path: '/' }),
+  head: () => seo({ title: 'Yitong Zhang', path: '/' }),
   component: Writing,
 })
 
@@ -24,8 +24,8 @@ function Writing() {
               {post.title}
             </a>
           </h2>
-          <time className="text-caption text-muted" dateTime={post.ymd}>{monthYear(post.ymd)}</time>
           <div className="[&_a]:relative [&_a]:z-10" dangerouslySetInnerHTML={{ __html: post.excerptHtml }} />
+          <time className="text-caption text-muted" dateTime={post.ymd}>{monthYear(post.ymd)}</time>
         </article>
       ))}
       <Subscribe />

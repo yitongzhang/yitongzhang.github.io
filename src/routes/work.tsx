@@ -22,7 +22,7 @@ function Work() {
             {monthYear(String(item.startDate))} to {item.endDate === 'Now' ? 'Today' : monthYear(String(item.endDate))}
           </p>
           <p>{item.description}</p>
-          <img src={item.images[0]} alt="" />
+          <img {...item.image} alt="" />
         </section>
       ))}
     </Page>

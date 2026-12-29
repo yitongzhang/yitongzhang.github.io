@@ -6,6 +6,7 @@ import viteReact from '@vitejs/plugin-react'
 import { cloudflare } from '@cloudflare/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import contentCollections from '@content-collections/vite'
+import { buildImages } from './scripts/images.mjs'
 
 // Every page is prerendered to a static file; src/server.ts maps /post-name to post-name.html.
 const postPaths = readdirSync('_posts')
@@ -23,6 +24,7 @@ const pages = ['/', '/work', '/about', '/game.html', '/feed.xml', '/sitemap.xml'
 export default defineConfig({
   define: {
     __OLDSITE_PAGES__: JSON.stringify(oldsitePages),
+    __IMAGES__: JSON.stringify(await buildImages()),
   },
   build: { assetsDir: '_build' },
   plugins: [

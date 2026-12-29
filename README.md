@@ -31,6 +31,11 @@ npm run check:urls -- http://localhost:4173   # every old URL, against a running
 npm run deploy       # build and deploy with wrangler
 ```
 
+## Speed
+
+- Built pages are plain HTML with the CSS inside them. React is used to write them, but isn't sent to visitors. If a page ever needs to be interactive, see `StaticHead` in `src/routes/__root.tsx`.
+- Put full-size images in `public/assets` and link them as normal. `scripts/images.mjs` makes the smaller copies that pages load (in `public/_img`, not committed).
+
 ## Rules that keep old links and feed readers happy
 
 - Never change a post's `permalink`, and never remove or edit an `old_permalink`. New posts set only `permalink: /post-name`.

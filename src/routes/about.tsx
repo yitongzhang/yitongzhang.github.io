@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
+import { imageProps } from '../lib/images'
 import { seo } from '../lib/seo'
 
 export const Route = createFileRoute('/about')({
@@ -24,18 +25,9 @@ function About() {
         <a href="https://twitter.com/zhayitong/status/1238957144604467201">vegetable garden</a>.
       </p>
       <div>
-        <img src="/assets/img/Frame 1.jpg" />
-        <img src="/assets/img/Frame 2.jpg" />
-        <img src="/assets/img/Frame 3.jpg" />
-        <img src="/assets/img/Frame 4.jpg" />
-        <img src="/assets/img/Frame 5.jpg" />
-        <img src="/assets/img/Frame 6.jpg" />
-        <img src="/assets/img/Frame 7.jpg" />
-        <img src="/assets/img/Frame 8.jpg" />
-        <img src="/assets/img/Frame 9.jpg" />
-        <img src="/assets/img/Frame 10.jpg" />
-        <img src="/assets/img/Frame 11.jpg" />
-        <img src="/assets/img/Frame 12.jpg" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <img key={i} {...imageProps(`/assets/img/Frame ${i + 1}.jpg`, i)} />
+        ))}
       </div>
     </Page>
   )

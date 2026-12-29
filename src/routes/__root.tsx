@@ -1,7 +1,14 @@
 import type { ReactNode } from 'react'
-import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
+import { Asset, HeadContent, Outlet, Scripts, createRootRoute, useTags } from '@tanstack/react-router'
 import stylesheet from '../styles/site.css?url'
+import inlineStyles from '../styles/site.css?inline'
 import { SITE_URL } from '../lib/site'
+
+// Browsers that support it fetch a page when its link is hovered or pressed, so
+// it's already there on click. Others ignore this.
+const PREFETCH = JSON.stringify({
+  prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/oldsite*', '/feed*', '/assets/*'] } }] }, eagerness: 'moderate' }],
+})
 
 export const Route = createRootRoute({
   head: () => ({
@@ -13,7 +20,7 @@ export const Route = createRootRoute({
       { name: 'theme-color', content: '#000000' },
     ],
     links: [
-      { rel: 'stylesheet', href: stylesheet },
+      ...(import.meta.env.DEV ? [{ rel: 'stylesheet', href: stylesheet }] : []),
       { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
       { rel: 'icon', type: 'image/png', href: '/img/favicon/favicon-32x32.png', sizes: '32x32' },
       { rel: 'icon', type: 'image/png', href: '/img/favicon/favicon-16x16.png', sizes: '16x16' },
@@ -22,21 +29,37 @@ export const Route = createRootRoute({
       { rel: 'manifest', href: '/img/favicon/manifest.json' },
       { rel: 'alternate', type: 'application/atom+xml', href: `${SITE_URL}/feed.xml` },
     ],
-    scripts: [{ src: 'https://plausible.io/js/plausible.js', async: true, defer: true, 'data-domain': 'zhayitong.com' }],
+    // Small enough to send inside each page, which saves a request before anything shows.
+    styles: import.meta.env.DEV ? [] : [{ children: inlineStyles }],
+    scripts: [
+      { type: 'speculationrules', children: PREFETCH },
+      { src: 'https://plausible.io/js/plausible.js', async: true, defer: true, 'data-domain': 'zhayitong.com' },
+    ],
   }),
   shellComponent: Document,
   component: Outlet,
 })
 
+/**
+ * Nothing on the site needs React in the browser, so the built pages are plain
+ * HTML and skip its 140 KB. If a page ever becomes interactive, render
+ * <HeadContent /> and <Scripts /> always, as in development.
+ */
+function StaticHead() {
+  return useTags()
+    .filter((tag) => !(tag.tag === 'link' && tag.attrs?.rel === 'modulepreload'))
+    .map((tag) => <Asset {...tag} key={JSON.stringify(tag)} />)
+}
+
 function Document({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <HeadContent />
+        {import.meta.env.DEV ? <HeadContent /> : <StaticHead />}
       </head>
       <body>
         {children}
-        <Scripts />
+        {import.meta.env.DEV && <Scripts />}
       </body>
     </html>
   )

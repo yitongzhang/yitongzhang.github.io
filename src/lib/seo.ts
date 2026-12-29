@@ -7,15 +7,17 @@ type Seo = {
   post?: { ymd: string; author?: string | null }
 }
 
-/** Head tags for a page: what jekyll-seo-tag and the old opengraph include produced, minus duplicates. */
-/** jekyll-seo-tag falls back to the site description ("Yitong") when a page has none. */
-const SITE_NAME = 'Yitong'
+/** Also the description of pages that have none. */
+const SITE_NAME = 'Yitong Zhang'
 
+/**
+ * Head tags for a page. The browser title is always "Yitong Zhang" (set in
+ * __root.tsx); `title` is the page's own name, shown when its link is shared.
+ */
 export function seo({ title, path, description = SITE_NAME, post }: Seo) {
   const url = SITE_URL + path
   const published = post && isoMidnight(post.ymd)
   const meta: Array<Record<string, string> | false | '' | undefined | null> = [
-    { title },
     description && { name: 'description', content: description },
     post?.author && { name: 'author', content: post.author },
     { property: 'og:locale', content: 'en_US' },
