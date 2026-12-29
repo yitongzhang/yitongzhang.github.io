@@ -2,7 +2,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
 import { getPostList } from '../lib/content'
 import { seo } from '../lib/seo'
-import { monthYear } from '../lib/site'
 
 export const Route = createFileRoute('/')({
   loader: () => getPostList(),
@@ -25,7 +24,7 @@ function Writing() {
                 {post.title}
               </a>
             </h2>{' '}
-            <time className="ml-1 whitespace-nowrap text-caption text-muted" dateTime={post.ymd}>{monthYear(post.ymd)}</time>
+            <time className="ml-1 whitespace-nowrap text-caption text-muted" dateTime={post.ymd}>{post.ymd.slice(0, 4)}</time>
           </div>
           <div className="[&_a]:relative [&_a]:z-10" dangerouslySetInnerHTML={{ __html: post.excerptHtml }} />
         </article>
