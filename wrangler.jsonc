@@ -7,9 +7,11 @@
   "main": "src/server.ts",
   "assets": {
     "binding": "ASSETS",
-    // Serve files exactly as named. Cloudflare's default would 307 /work.html -> /work,
+    // Serve files exactly as named. Cloudflare's default would 307 every /page.html -> /page,
     // which changes every old URL; src/server.ts does the extensionless lookup instead.
     "html_handling": "none",
+    // These files exist, so without this they'd be served before src/server.ts can redirect them.
+    "run_worker_first": ["/about.html", "/work.html"],
     "not_found_handling": "none"
   },
   "observability": { "enabled": true }

@@ -2,14 +2,14 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
 import { seo } from '../lib/seo'
 
-export const Route = createFileRoute('/about.html')({
-  head: () => seo({ title: 'About', path: '/about.html' }),
+export const Route = createFileRoute('/about')({
+  head: () => seo({ title: 'About', path: '/about' }),
   component: About,
 })
 
 function About() {
   return (
-    <Page current="/about.html">
+    <Page current="/about">
       <h1>About Yitong</h1>
       <p>
         Hi! I'm Yitong, a designer in San Francisco. I grew up in Montreal, Canada – a very cold place my family moved to when I was young. Immigration is a big
