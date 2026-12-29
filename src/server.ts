@@ -1,8 +1,9 @@
 // Worker entry. Serves prerendered files the way GitHub Pages did, so every
 // existing URL keeps working, then hands anything else to TanStack Start.
 //
-//   /work.html      -> the file itself (200)
-//   /work           -> work.html (200, no redirect)
+//   /game.html      -> the file itself (200)
+//   /game           -> game.html (200, no redirect)
+//   /work.html      -> 301 /work (same for /about; needs run_worker_first in wrangler.jsonc)
 //   /log            -> 301 /log/
 //   /log/           -> log/index.html (200)
 //   /feed           -> feed.xml (200)
@@ -17,6 +18,8 @@ interface Env {
 
 const REDIRECTS: Record<string, string> = {
   '/DIARY.html': '/log/',
+  '/about.html': '/about',
+  '/work.html': '/work',
   ...postRedirects,
 }
 
