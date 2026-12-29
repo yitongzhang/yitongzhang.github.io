@@ -37,7 +37,7 @@
   company: Coinbase
   description: For six months, I PM'ed the react native rewrite of the Coinbase Android app. We also used this opportunity to greenfield a new design system, which later became my whole focus.
   startDate: 2020-01-09
-  endDate: Now
+  endDate: 2020-07-09
   images: [assets/img/screenshot-rn.jpg]
 
 - name: Coinbase core product
