@@ -2,12 +2,16 @@
 //
 // Safari ignores or lags behind icon swaps, so it keeps the orange dot, and so
 // do phones and people who ask their system for less motion. The script draws
-// all its icons up front, swaps them 20 times a second and pauses while the tab
-// is in the background. Chrome itself repaints a tab's icon only 4 or 5 times a
-// second, so the hues are spaced to make every one of those steps look equal.
-// The original icon links are removed on every swap because in development React
-// puts them back when it starts.
-const FRAMES = 120
+// all its icons up front, swaps them on every screen refresh and pauses while
+// the tab is in the background.
+//
+// Chrome repaints a tab for a new icon only 5 times a second, but for a new
+// title right away. So in Chrome each swap also adds or removes an invisible
+// character at the end of the title, which carries the icon along with it.
+//
+// The hues are spaced to make every step look equal. The original icon links are
+// removed on every swap because in development React puts them back when it starts.
+const FRAMES = 360
 const SECONDS = 6
 const ORANGE = 39
 
@@ -57,12 +61,18 @@ export const faviconShift = `if (!/Apple/.test(navigator.vendor) && matchMedia('
     })
     const link = document.head.appendChild(document.createElement('link'))
     link.rel = 'icon'
+    const title = document.title
+    const chrome = /Google/.test(navigator.vendor)
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) document.title = title
+    })
     let shown, start
     requestAnimationFrame(function draw(now) {
       start ??= now
       const frame = Math.floor((now - start) / ${(SECONDS * 1000) / FRAMES}) % ${FRAMES}
       if (frame !== shown) {
         link.href = icons[(shown = frame)]
+        if (chrome) document.title = frame % 2 ? title + '\\u200b' : title
         document.querySelectorAll('link[rel=icon]').forEach((other) => other === link || other.remove())
       }
       requestAnimationFrame(draw)
