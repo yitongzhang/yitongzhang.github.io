@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import { cloudflare } from '@cloudflare/vite-plugin'
+import tailwindcss from '@tailwindcss/vite'
 import contentCollections from '@content-collections/vite'
 
 // Every page is prerendered to a static file; src/server.ts maps /post-name to post-name.html.
@@ -26,6 +27,7 @@ export default defineConfig({
   build: { assetsDir: '_build' },
   plugins: [
     contentCollections(),
+    tailwindcss(),
     cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tanstackStart({
       prerender: { enabled: true, autoSubfolderIndex: false, crawlLinks: false, failOnError: true },

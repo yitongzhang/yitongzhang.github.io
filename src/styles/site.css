@@ -1,72 +1,91 @@
-:root {
-  --content-width: 560px;
+@import 'tailwindcss' source('../');
 
-  /* Type scale. Change sizes here, not on individual elements. */
-  --font-body: system-ui, sans-serif;
-  --text-sm: 0.875rem; /* 14px: dates, captions, footer */
-  --text-base: 1.0625rem; /* 17px: body, h3 */
-  --text-lg: 1.25rem; /* 20px: h2 */
-  --text-xl: 2rem; /* 32px: h1 */
-  --color-text: #1a1a1a;
+@theme {
+  /* mx-auto max-w-content, used through <Container>. */
+  --container-content: 560px;
+
+  --font-sans: system-ui, sans-serif;
+
+  --color-ink: #1a1a1a;
   --color-muted: #6b6b6b;
+
+  /*
+   * Type scale. These three are the only text sizes: Tailwind's own (text-xl
+   * and so on) are switched off so nothing drifts from the scale.
+   */
+  --text-*: initial;
+
+  --text-title: 1.5rem; /* 24px: h1 */
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 600;
+
+  --text-body: 1.0625rem; /* 17px: everything else. h2 and h3 differ by weight and color, not size */
+  --text-body--line-height: 1.6;
+
+  --text-small: 0.875rem; /* 14px: dates, captions, footer */
+  --text-small--line-height: 1.5;
 }
 
-/* Type. Tags carry the hierarchy, so Markdown posts need no classes. */
-body {
-  font: var(--text-base) / 1.6 var(--font-body);
-  color: var(--color-text);
-}
+/*
+ * Defaults for plain tags. Markdown posts have no classes, so this is how they
+ * get the same scale as the React pages. Utilities on an element still win.
+ */
+@layer base {
+  body {
+    @apply m-2 font-sans text-body text-ink;
+  }
 
-h1,
-h2,
-h3 {
-  font-weight: 600;
-  line-height: 1.25;
-  text-wrap: balance;
-}
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 
-h1 {
-  font-size: var(--text-xl);
-  letter-spacing: -0.02em;
-  margin: 3rem 0 1.5rem;
-}
+  h1 {
+    @apply mt-12 mb-6 text-title;
+  }
 
-h2 {
-  font-size: var(--text-lg);
-  letter-spacing: -0.01em;
-  margin: 2.5rem 0 0.5rem;
-}
+  h2 {
+    @apply mt-10 mb-1 leading-snug font-semibold;
+  }
 
-h3 {
-  font-size: var(--text-base);
-  margin: 1.75rem 0 0.25rem;
-}
+  h3 {
+    @apply mt-7 mb-1 leading-snug font-semibold text-muted;
+  }
 
-p,
-ul,
-ol {
-  margin: 0 0 1rem;
-}
+  p,
+  ul,
+  ol {
+    @apply mb-4;
+  }
 
-/* The one role no tag covers: secondary text such as dates and bylines. */
-.text-small,
-figcaption {
-  font-size: var(--text-sm);
-  line-height: 1.5;
-  color: var(--color-muted);
-}
+  ul {
+    @apply list-disc pl-10;
+  }
 
-/* Use through <Container> (src/components/Container.tsx). */
-.container {
-  max-width: var(--content-width);
-  margin-inline: auto;
-}
+  ol {
+    @apply list-decimal pl-10;
+  }
 
-img {
-  max-width: 100%;
-  height: auto;
-}
+  a {
+    color: LinkText;
+    @apply underline;
+  }
 
-pre {
-  overflow-x: auto;
+  figure {
+    @apply my-4;
+  }
+
+  figcaption {
+    @apply text-small text-muted;
+  }
+
+  sup {
+    @apply text-small leading-none;
+  }
+
+  pre {
+    @apply overflow-x-auto;
+  }
 }

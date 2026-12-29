@@ -14,7 +14,7 @@ Cloudflare Workers. Every page is prerendered to a static file at build time.
 | `src/routes/` | Pages. File names map to URLs, e.g. `work.tsx` is `/work` and `game[.]html.tsx` is `/game.html`. |
 | `src/lib/` | Markdown pipeline, content loading, feed/SEO helpers. |
 | `src/server.ts` | Worker entry: serves files with GitHub Pages' URL rules, then hands off to TanStack Start. |
-| `src/styles/site.css` | The whole stylesheet. Deliberately near-empty while the design is rethought. |
+| `src/styles/site.css` | Tailwind setup: the type scale, colors and content width, plus default styles for plain tags so Markdown posts match. |
 | `public/` | Files served as-is: images, scripts, and `/oldsite/`. The old fonts and `modal.js` are unused and stay only so their URLs keep working. |
 | `tests/` | Checks that every old URL and the feed still behave as before. |
 
