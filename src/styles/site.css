@@ -1,4 +1,14 @@
 /* Blank canvas: browser defaults, plus only what keeps content usable. */
+:root {
+  --content-width: 560px;
+}
+
+/* Use through <Container> (src/components/Container.tsx). */
+.container {
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
 img {
   max-width: 100%;
   height: auto;
