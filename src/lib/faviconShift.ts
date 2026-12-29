@@ -1,4 +1,4 @@
-// Turns the favicon's orange dot through every hue, once every 6 seconds.
+// Turns the favicon's orange dot through every hue, once every 10 seconds.
 //
 // Safari ignores or lags behind icon swaps, so it keeps the orange dot, and so
 // do phones and people who ask their system for less motion. The script changes
@@ -11,7 +11,7 @@
 // There is one set of colors for light tabs and one for dark ones. Hues that
 // would be hard to see are darkened for light tabs (yellow, green, cyan) and
 // lightened for dark ones (red, blue, purple). The rest are full strength.
-const SECONDS = 6
+const SECONDS = 10
 const FRAMES = SECONDS * 60
 const STOPS = 60 // colors sent to the browser, which blends between them
 const ORANGE = 39
