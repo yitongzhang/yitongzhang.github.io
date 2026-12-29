@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
 import { getPost } from '../lib/content'
 import { seo } from '../lib/seo'
-import { dayMonthYear } from '../lib/site'
+import { longDate } from '../lib/site'
 
 // Posts live at /post-name. Their old /YYYY/MM/DD/slug.html URLs redirect here (src/server.ts).
 export const Route = createFileRoute('/$slug')({
@@ -17,11 +17,10 @@ function Post() {
   return (
     <Page
       footnote={
-        post.author && (
-          <>
-            This post was written by {post.author} on <time dateTime={post.ymd}>{dayMonthYear(post.ymd)}</time> in {post.location}.
-          </>
-        )
+        <>
+          This post was written on <time dateTime={post.ymd}>{longDate(post.ymd)}</time>
+          {post.location && ` in ${post.location}`}.
+        </>
       }
     >
       <article>
