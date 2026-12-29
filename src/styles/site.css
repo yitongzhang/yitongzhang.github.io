@@ -6,7 +6,8 @@
 
   --font-sans: system-ui, sans-serif;
 
-  --color-ink: #1a1a1a;
+  --color-ink: #1a1a1a; /* titles */
+  --color-copy: #333333; /* body */
   --color-muted: #6b6b6b;
 
   /*
@@ -20,7 +21,7 @@
   --text-title--font-weight: 500;
 
   --text-body: 0.875rem; /* 14px: everything else */
-  --text-body--line-height: 1.6;
+  --text-body--line-height: 1.4;
 
   --text-caption: 0.75rem; /* 12px, with text-muted: dates, captions, footer */
   --text-caption--line-height: 1.5;
@@ -32,13 +33,13 @@
  */
 @layer base {
   body {
-    @apply mx-4 my-2 font-sans text-body text-ink;
+    @apply mx-4 my-2 font-sans text-body text-copy;
   }
 
   h1,
   h2,
   h3 {
-    @apply text-title text-balance;
+    @apply text-title text-ink text-balance;
   }
 
   h1 {
