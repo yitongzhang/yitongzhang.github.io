@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
-import stylesheet from '../styles/default.scss?url'
+import stylesheet from '../styles/site.css?url'
 import { SITE_URL } from '../lib/site'
 
 export const Route = createRootRoute({
@@ -30,7 +30,7 @@ export const Route = createRootRoute({
 
 function Document({ children }: { children: ReactNode }) {
   return (
-    <html>
+    <html lang="en">
       <head>
         <HeadContent />
       </head>

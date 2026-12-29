@@ -3,6 +3,7 @@ import { Page } from '../components/Page'
 import { MailingList } from '../components/MailingList'
 import { getPost } from '../lib/content'
 import { seo } from '../lib/seo'
+import { dayMonthYear } from '../lib/site'
 
 // Posts live at /post-name. Their old /YYYY/MM/DD/slug.html URLs redirect here (src/server.ts).
 export const Route = createFileRoute('/$slug')({
@@ -15,14 +16,16 @@ export const Route = createFileRoute('/$slug')({
 function Post() {
   const post = Route.useLoaderData()
   return (
-    <Page byline={post}>
-      <div className="modalBackground" />
-      <div className="post-title-box">
+    <Page>
+      <article>
         <h1>{post.title}</h1>
-      </div>
-      <div className="spacer16" />
-      <div className="post" dangerouslySetInnerHTML={{ __html: post.html }} />
-      <script src="/assets/js/modal.js" />
+        <div dangerouslySetInnerHTML={{ __html: post.html }} />
+        {post.author && (
+          <p>
+            This post was written by {post.author} on <time dateTime={post.ymd}>{dayMonthYear(post.ymd)}</time> in {post.location}.
+          </p>
+        )}
+      </article>
       <MailingList />
     </Page>
   )

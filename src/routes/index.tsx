@@ -15,17 +15,15 @@ function Writing() {
   const posts = Route.useLoaderData()
   return (
     <Page current="/">
-      <h1 className="pageHeader">Writing</h1>
+      <h1>Writing</h1>
       {posts.map((post) => (
-        <section key={post.permalink}>
-          <a href={post.permalink}>
-            <div className="main-title-box">
-              <h2>{post.title}</h2>
-              <h5>{monthYear(post.ymd)}</h5>
-            </div>
-            <div dangerouslySetInnerHTML={{ __html: post.excerptHtml }} />
-          </a>
-        </section>
+        <article key={post.permalink}>
+          <h2>
+            <a href={post.permalink}>{post.title}</a>
+          </h2>
+          <time dateTime={post.ymd}>{monthYear(post.ymd)}</time>
+          <div dangerouslySetInnerHTML={{ __html: post.excerptHtml }} />
+        </article>
       ))}
       <MailingList />
     </Page>

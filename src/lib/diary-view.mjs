@@ -80,7 +80,7 @@ export function renderDiaryTable(diary, display) {
   return `<table class="diary-table"><thead><tr><th scope="col">Date</th><th scope="col">Food</th><th scope="col">Training</th><th scope="col" class="nutrition">kcal / protein</th></tr></thead><tbody>${rows.join('')}</tbody></table>${days.length === 0 ? '<p class="diary-caption">No entries yet.</p>' : ''}`
 }
 
-/** Data island read by /assets/js/log-chart.js. `<` is escaped so the JSON can't close its script tag. */
+/** Data island read by /assets/js/diary-summary.js. `<` is escaped so the JSON can't close its script tag. */
 export function chartData(diary, display) {
   return JSON.stringify({ workouts: diary.workouts, meals: diary.meals, types: display.training, labels: display.training_types }).replace(/</g, '\\u003c')
 }

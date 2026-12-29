@@ -16,15 +16,14 @@ function Log() {
   const { table, chart } = Route.useLoaderData()
   return (
     <Page current="/log/">
-      <link rel="stylesheet" href={`/assets/css/log.css?v=${VERSION}`} />
-      <main
-        className="diary"
+      <link rel="stylesheet" href={`/assets/css/diary.css?v=${VERSION}`} />
+      <div
         dangerouslySetInnerHTML={{
-          __html: `<div class="log-chart" id="log-chart"></div><script type="application/json" id="log-chart-data">${chart}</script>${table}`,
+          __html: `<div id="log-chart"></div><script type="application/json" id="log-chart-data">${chart}</script>${table}`,
         }}
       />
       <script src={`/assets/js/log.js?v=${VERSION}`} defer />
-      <script src={`/assets/js/log-chart.js?v=${VERSION}`} defer />
+      <script src={`/assets/js/diary-summary.js?v=${VERSION}`} defer />
     </Page>
   )
 }

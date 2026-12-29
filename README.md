@@ -14,7 +14,8 @@ Cloudflare Workers. Every page is prerendered to a static file at build time.
 | `src/routes/` | Pages. File names map to URLs, e.g. `work[.]html.tsx` is `/work.html`. |
 | `src/lib/` | Markdown pipeline, content loading, feed/SEO helpers, the diary table renderer. |
 | `src/server.ts` | Worker entry: serves files with GitHub Pages' URL rules, then hands off to TanStack Start. |
-| `public/` | Files served as-is: images, fonts, scripts, and `/oldsite/`. |
+| `src/styles/site.css` | The whole stylesheet. Deliberately near-empty while the design is rethought; `/log/` adds `public/assets/css/diary.css` for its tooltips. |
+| `public/` | Files served as-is: images, scripts, and `/oldsite/`. The old fonts, `log.css`, `log-chart.js` and `modal.js` are unused and stay only so their URLs keep working. |
 | `tests/` | Checks that every old URL and the feed still behave as before. |
 
 ## Commands

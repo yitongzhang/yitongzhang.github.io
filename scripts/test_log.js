@@ -35,7 +35,7 @@ one.fire('pointerenter', { pointerType: 'touch' }); assert.equal(one.panel.hidde
 console.log('PASS: hover, focus, tap pin/unpin, Escape, outside dismissal, exclusive opening, viewport clamp, resize/scroll and touch handling');
 
 const path = require('node:path');
-const css = fs.readFileSync(path.join(__dirname, '../public/assets/css/log.css'), 'utf8');
+const css = fs.readFileSync(path.join(__dirname, '../public/assets/css/diary.css'), 'utf8');
 // The /log/ table is rendered by src/lib/diary-view.mjs (an ES module), loaded below.
 // Assertions run against its real HTML output for small fixture diaries.
 const { renderDiaryTable, shortDate } = require('../src/lib/diary-view.mjs');
@@ -44,14 +44,11 @@ const food = (id, date, title) => ({ id, date, title, nutrition: { calories_kcal
 const foodHtml = renderDiaryTable(
   { days: [day('2026-10-26')], meals: [food('a', '2026-10-26', 'Fish & <chips>'), food('b', '2026-10-26', 'Protein shake'), food('c', '2026-10-26', 'Evening protein shake')], workouts: [] },
   { labels: { 'Protein shake': 'protein shake', 'Evening protein shake': 'protein shake' }, emojis: { 'protein shake': ['🥤'], 'Fish & <chips>': ['🐟'] } });
-assert(!css.includes('text-decoration: underline'));
-assert(css.includes('gap: .2em;'));
-assert(css.includes('.food-tip + .food-tip { margin: 0; }'));
-assert(css.includes(':focus-visible'));
+assert(css.includes('.training-tooltip[hidden] { display: none; }'));
 assert(foodHtml.includes('class="training-tip food-tip"'));
 assert(foodHtml.includes('aria-label="Fish &amp; &lt;chips&gt;"') && !foodHtml.includes('<chips>')); // Canonical names, escaped.
 assert(foodHtml.includes('aria-label="2 entries: Protein shake, Evening protein shake"'));
-console.log('PASS: food uses shared accessible tooltip, canonical names/counts, uniform emoji spacing, no underline, visible keyboard focus');
+console.log('PASS: food uses shared accessible tooltip, canonical names/counts, hidden until opened');
 
 assert.equal(foodHtml.split('<span aria-hidden="true">🥤</span>').length - 1, 2); // One emoji per entry.
 assert(!foodHtml.includes('food-count'));
@@ -92,9 +89,9 @@ assert(/hyrox_race:.*Hyrox Race/.test(display));
 assert(/hyrox_sim:.*Hyrox Sim/.test(display));
 console.log('PASS: Hyrox Race and Hyrox Sim remain distinct categories');
 
-// log-chart.js is a browser script that also exports for tests when `module` exists.
+// diary-summary.js is a browser script that also exports for tests when `module` exists.
 const chartModule = { exports: {} };
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/assets/js/log-chart.js'), 'utf8'), { module: chartModule, exports: chartModule.exports, console });
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/assets/js/diary-summary.js'), 'utf8'), { module: chartModule, exports: chartModule.exports, console });
 // Results come from another VM context; copy them into this one so deepEqual compares values only.
 const plain = (fn) => (...args) => JSON.parse(JSON.stringify(fn(...args)));
 const summarize = plain(chartModule.exports.summarize), explain = plain(chartModule.exports.explain);
