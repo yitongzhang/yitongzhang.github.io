@@ -6,7 +6,7 @@ import viteReact from '@vitejs/plugin-react'
 import { cloudflare } from '@cloudflare/vite-plugin'
 import contentCollections from '@content-collections/vite'
 
-// Every page is prerendered to a static file at its exact legacy path.
+// Every page is prerendered to a static file; src/server.ts maps /post-name to post-name.html.
 const postPaths = readdirSync('_posts')
   .filter((f) => /^\d{4}-\d{2}-\d{2}-.+\.md$/.test(f))
   .map((f) => readFileSync(`_posts/${f}`, 'utf8').match(/^permalink:\s*(\S+)/m)![1])
@@ -29,7 +29,7 @@ export default defineConfig({
     contentCollections(),
     cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tanstackStart({
-      prerender: { enabled: true, crawlLinks: false, failOnError: true },
+      prerender: { enabled: true, autoSubfolderIndex: false, crawlLinks: false, failOnError: true },
       pages: pages.map((path) => ({ path })),
     }),
     viteReact(),

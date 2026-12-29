@@ -9,7 +9,7 @@ Cloudflare Workers. Every page is prerendered to a static file at build time.
 
 | Path | What it is |
 | --- | --- |
-| `_posts/` | Blog posts in Markdown. Each has an explicit `permalink:` (keep the old `/YYYY/MM/DD/slug.html` form). |
+| `_posts/` | Blog posts in Markdown. Each has an explicit `permalink:` of the form `/post-name`; older ones also have an `old_permalink:` that redirects to it. |
 | `_data/` | Site data: work history, navigation, and the diary (`diary.json`, `diary_display.yml`, see `DIARY.md`). |
 | `src/routes/` | Pages. File names map to URLs, e.g. `work[.]html.tsx` is `/work.html`. |
 | `src/lib/` | Markdown pipeline, content loading, feed/SEO helpers, the diary table renderer. |
@@ -32,6 +32,6 @@ npm run deploy       # build and deploy with wrangler
 
 ## Rules that keep old links and feed readers happy
 
-- Never change a post's `permalink`. New posts must set one.
-- Feed entry ids are `http://zhayitong.com` + the permalink without `.html`. Don't change `SITE_URL`.
+- Never change a post's `permalink`, and never remove or edit an `old_permalink`. New posts set only `permalink: /post-name`.
+- Feed links and ids use `old_permalink` when a post has one, so readers don't see old posts as new. Ids drop the `.html`. Don't change `SITE_URL`.
 - `tests/fixtures/` is a frozen snapshot of the old site. Don't regenerate it from the new one.

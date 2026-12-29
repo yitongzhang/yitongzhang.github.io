@@ -1,11 +1,26 @@
 // Requests every URL the old site served (tests/fixtures/legacy-urls.json) and
 // checks the new site answers the same way: same status, same redirect target,
-// byte-identical files. Usage: node tests/check-urls.mjs [base-url]
-import { readFileSync } from 'node:fs'
+// byte-identical files. Posts that have since moved (old_permalink in _posts/)
+// must redirect to their new address, which must load. Usage: node tests/check-urls.mjs [base-url]
+import { readdirSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 
 const base = (process.argv[2] ?? 'http://localhost:4173').replace(/\/$/, '')
 const { urls } = JSON.parse(readFileSync(new URL('./fixtures/legacy-urls.json', import.meta.url), 'utf8'))
+
+const postsDir = new URL('../_posts/', import.meta.url)
+const moved = new Map()
+for (const file of readdirSync(postsDir)) {
+  const source = readFileSync(new URL(file, postsDir), 'utf8')
+  const from = source.match(/^old_permalink:\s*(\S+)/m)?.[1]
+  const to = source.match(/^permalink:\s*(\S+)/m)?.[1]
+  if (from) moved.set(from, to).set(from.replace(/\.html$/, ''), to)
+}
+for (const entry of urls) {
+  const to = moved.get(entry.path)
+  if (to) Object.assign(entry, { status: 301, location: to })
+}
+urls.push(...[...new Set(moved.values())].map((path) => ({ path, status: 200 })))
 
 async function check(entry) {
   const res = await fetch(base + encodeURI(entry.path), { redirect: 'manual' })
@@ -29,5 +44,5 @@ for (let i = 0; i < urls.length; i += 16) {
   for (const result of await Promise.all(urls.slice(i, i + 16).map(check))) if (result) failures.push(result)
 }
 for (const f of failures) console.log(`FAIL ${f}`)
-console.log(failures.length ? `\n${failures.length} of ${urls.length} URLs failed` : `All ${urls.length} legacy URLs answer as before`)
+console.log(failures.length ? `\n${failures.length} of ${urls.length} URLs failed` : `All ${urls.length} URLs answer as expected`)
 process.exit(failures.length ? 1 : 0)

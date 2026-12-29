@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as AboutDothtmlRouteImport } from './routes/about[.]html'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as GameDothtmlRouteImport } from './routes/game[.]html'
@@ -17,11 +18,15 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ThanksDothtmlRouteImport } from './routes/thanks[.]html'
 import { Route as WorkDothtmlRouteImport } from './routes/work[.]html'
 import { Route as LogIndexRouteImport } from './routes/log/index'
-import { Route as YearMonthDayChar123slugChar125DothtmlRouteImport } from './routes/$year/$month/$day/{$slug}[.]html'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutDothtmlRoute = AboutDothtmlRouteImport.update({
@@ -59,15 +64,10 @@ const LogIndexRoute = LogIndexRouteImport.update({
   path: '/log/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const YearMonthDayChar123slugChar125DothtmlRoute =
-  YearMonthDayChar123slugChar125DothtmlRouteImport.update({
-    id: '/$year/$month/$day/{$slug}.html',
-    path: '/$year/$month/$day/{$slug}.html',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/about.html': typeof AboutDothtmlRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/game.html': typeof GameDothtmlRoute
@@ -75,10 +75,10 @@ export interface FileRoutesByFullPath {
   '/thanks.html': typeof ThanksDothtmlRoute
   '/work.html': typeof WorkDothtmlRoute
   '/log/': typeof LogIndexRoute
-  '/$year/$month/$day/{$slug}.html': typeof YearMonthDayChar123slugChar125DothtmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/about.html': typeof AboutDothtmlRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/game.html': typeof GameDothtmlRoute
@@ -86,11 +86,11 @@ export interface FileRoutesByTo {
   '/thanks.html': typeof ThanksDothtmlRoute
   '/work.html': typeof WorkDothtmlRoute
   '/log': typeof LogIndexRoute
-  '/$year/$month/$day/{$slug}.html': typeof YearMonthDayChar123slugChar125DothtmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
   '/about.html': typeof AboutDothtmlRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/game.html': typeof GameDothtmlRoute
@@ -98,12 +98,12 @@ export interface FileRoutesById {
   '/thanks.html': typeof ThanksDothtmlRoute
   '/work.html': typeof WorkDothtmlRoute
   '/log/': typeof LogIndexRoute
-  '/$year/$month/$day/{$slug}.html': typeof YearMonthDayChar123slugChar125DothtmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$slug'
     | '/about.html'
     | '/feed.xml'
     | '/game.html'
@@ -111,10 +111,10 @@ export interface FileRouteTypes {
     | '/thanks.html'
     | '/work.html'
     | '/log/'
-    | '/$year/$month/$day/{$slug}.html'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$slug'
     | '/about.html'
     | '/feed.xml'
     | '/game.html'
@@ -122,10 +122,10 @@ export interface FileRouteTypes {
     | '/thanks.html'
     | '/work.html'
     | '/log'
-    | '/$year/$month/$day/{$slug}.html'
   id:
     | '__root__'
     | '/'
+    | '/$slug'
     | '/about.html'
     | '/feed.xml'
     | '/game.html'
@@ -133,11 +133,11 @@ export interface FileRouteTypes {
     | '/thanks.html'
     | '/work.html'
     | '/log/'
-    | '/$year/$month/$day/{$slug}.html'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SlugRoute: typeof SlugRoute
   AboutDothtmlRoute: typeof AboutDothtmlRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   GameDothtmlRoute: typeof GameDothtmlRoute
@@ -145,7 +145,6 @@ export interface RootRouteChildren {
   ThanksDothtmlRoute: typeof ThanksDothtmlRoute
   WorkDothtmlRoute: typeof WorkDothtmlRoute
   LogIndexRoute: typeof LogIndexRoute
-  YearMonthDayChar123slugChar125DothtmlRoute: typeof YearMonthDayChar123slugChar125DothtmlRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -155,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about.html': {
@@ -206,18 +212,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$year/$month/$day/{$slug}.html': {
-      id: '/$year/$month/$day/{$slug}.html'
-      path: '/$year/$month/$day/{$slug}.html'
-      fullPath: '/$year/$month/$day/{$slug}.html'
-      preLoaderRoute: typeof YearMonthDayChar123slugChar125DothtmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SlugRoute: SlugRoute,
   AboutDothtmlRoute: AboutDothtmlRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
   GameDothtmlRoute: GameDothtmlRoute,
@@ -225,8 +225,6 @@ const rootRouteChildren: RootRouteChildren = {
   ThanksDothtmlRoute: ThanksDothtmlRoute,
   WorkDothtmlRoute: WorkDothtmlRoute,
   LogIndexRoute: LogIndexRoute,
-  YearMonthDayChar123slugChar125DothtmlRoute:
-    YearMonthDayChar123slugChar125DothtmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

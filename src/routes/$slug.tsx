@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Page } from '../../../../components/Page'
-import { MailingList } from '../../../../components/MailingList'
-import { getPost } from '../../../../lib/content'
-import { seo } from '../../../../lib/seo'
+import { Page } from '../components/Page'
+import { MailingList } from '../components/MailingList'
+import { getPost } from '../lib/content'
+import { seo } from '../lib/seo'
 
-// Posts live at their Jekyll-era URLs: /YYYY/MM/DD/slug.html
-export const Route = createFileRoute('/$year/$month/$day/{$slug}.html')({
-  loader: ({ params }) => getPost({ data: `/${params.year}/${params.month}/${params.day}/${params.slug}.html` }),
+// Posts live at /post-name. Their old /YYYY/MM/DD/slug.html URLs redirect here (src/server.ts).
+export const Route = createFileRoute('/$slug')({
+  loader: ({ params }) => getPost({ data: `/${params.slug}` }),
   head: ({ loaderData }) =>
     loaderData ? seo({ title: loaderData.smartTitle, path: loaderData.permalink, description: loaderData.excerptText, post: loaderData }) : {},
   component: Post,
