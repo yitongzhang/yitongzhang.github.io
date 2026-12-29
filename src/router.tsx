@@ -20,7 +20,7 @@ export function getRouter() {
   return createRouter({
     routeTree,
     scrollRestoration: true,
-    // Legacy URLs mix "/log/" and "/game.html"; keep each exactly as written.
+    // Legacy URLs mix "/oldsite/" and "/game.html"; keep each exactly as written.
     trailingSlash: 'preserve',
     rewrite: {
       input: ({ url }) => {

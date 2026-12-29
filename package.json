@@ -7,7 +7,7 @@
     "build": "vite build",
     "preview": "vite preview --port 4173",
     "deploy": "npm run build && wrangler deploy",
-    "test": "node scripts/test_log.js && python3 -m unittest discover -s scripts -p 'test_diary.py' && python3 scripts/diary.py validate _data/diary.json",
+    "test": "python3 -m unittest discover -s scripts -p 'test_diary.py' && python3 scripts/diary.py validate _data/diary.json",
     "check:urls": "node tests/check-urls.mjs",
     "check:feed": "node tests/check-feed.mjs",
     "check:parity": "node tests/check-parity.mjs",

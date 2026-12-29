@@ -3,8 +3,7 @@ import { navigation } from '../lib/data'
 
 /**
  * Site chrome: header, the page, and the footer. Links are plain <a> tags on
- * purpose: pages load as full documents, like the old site, so page scripts
- * (diary tooltips) always run.
+ * purpose: pages load as full documents, like the old site.
  */
 export function Page({ current, children }: { current?: string; children: ReactNode }) {
   return (

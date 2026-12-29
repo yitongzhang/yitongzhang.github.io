@@ -17,11 +17,10 @@ const oldsitePages = (readdirSync('public/oldsite', { recursive: true }) as stri
   .map((f) => '/' + relative('public', `public/oldsite/${f}`).replaceAll('\\', '/'))
   .sort()
 
-const pages = ['/', '/work', '/about', '/game.html', '/thanks.html', '/log/', '/feed.xml', '/sitemap.xml', ...postPaths]
+const pages = ['/', '/work', '/about', '/game.html', '/thanks.html', '/feed.xml', '/sitemap.xml', ...postPaths]
 
 export default defineConfig({
   define: {
-    __BUILD_TIME__: JSON.stringify(Math.floor(Date.now() / 1000)),
     __OLDSITE_PAGES__: JSON.stringify(oldsitePages),
   },
   build: { assetsDir: '_build' },

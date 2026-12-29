@@ -3,8 +3,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { notFound } from '@tanstack/react-router'
 import { postByPermalink, posts } from './posts'
-import { diary, diaryDisplay, work } from './data'
-import { chartData, renderDiaryTable } from './diary-view.mjs'
+import { work } from './data'
 
 export const getPostList = createServerFn({ method: 'GET' }).handler(async () =>
   posts.map(({ title, permalink, ymd, excerptHtml }) => ({ title, permalink, ymd, excerptHtml })),
@@ -20,8 +19,3 @@ export const getPost = createServerFn({ method: 'GET' })
   })
 
 export const getWork = createServerFn({ method: 'GET' }).handler(async () => work)
-
-export const getDiary = createServerFn({ method: 'GET' }).handler(async () => ({
-  table: renderDiaryTable(diary, diaryDisplay),
-  chart: chartData(diary, diaryDisplay),
-}))

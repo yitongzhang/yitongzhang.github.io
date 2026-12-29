@@ -4,11 +4,9 @@
 //   /game.html      -> the file itself (200)
 //   /game           -> game.html (200, no redirect)
 //   /work.html      -> 301 /work (same for /about; needs run_worker_first in wrangler.jsonc)
-//   /log            -> 301 /log/
-//   /log/           -> log/index.html (200)
+//   /log/           -> 301 / (the food and workout log is gone)
 //   /feed           -> feed.xml (200)
 //   /2024/02/01/arc-alignment(.html) -> 301 /arc-alignment (posts' old URLs)
-//   /DIARY.html     -> 301 /log/ (old rendered copy of the diary docs)
 import handler from '@tanstack/react-start/server-entry'
 import { postRedirects } from './lib/posts'
 
@@ -17,7 +15,10 @@ interface Env {
 }
 
 const REDIRECTS: Record<string, string> = {
-  '/DIARY.html': '/log/',
+  '/DIARY.html': '/',
+  '/log': '/',
+  '/log/': '/',
+  '/log/index.html': '/',
   '/about.html': '/about',
   '/work.html': '/work',
   ...postRedirects,

@@ -1,4 +1,0 @@
-/* Only what the diary tooltips need to work (see /assets/js/log.js, which sets top and left). */
-.training-tooltip { position: fixed; z-index: 1; max-width: 250px; padding: 8px; border: 1px solid; background: Canvas; }
-.training-tooltip[hidden] { display: none; }
-.tip-duration { display: block; }
