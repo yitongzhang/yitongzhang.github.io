@@ -11,6 +11,15 @@ const PREFETCH = JSON.stringify({
   prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/oldsite*', '/feed*', '/assets/*'] } }] }, eagerness: 'moderate' }],
 })
 
+// Visitor counts. Added once the page has loaded, because the browser tab keeps
+// its loading spinner going until every script in the page has arrived.
+const ANALYTICS = `addEventListener('load', () => setTimeout(() => {
+  const script = document.createElement('script')
+  script.src = 'https://plausible.io/js/plausible.js'
+  script.dataset.domain = 'zhayitong.com'
+  document.head.append(script)
+}))`
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -31,7 +40,7 @@ export const Route = createRootRoute({
     styles: import.meta.env.DEV ? [] : [{ children: inlineStyles }],
     scripts: [
       { type: 'speculationrules', children: PREFETCH },
-      { src: 'https://plausible.io/js/plausible.js', async: true, defer: true, 'data-domain': 'zhayitong.com' },
+      { children: ANALYTICS },
     ],
   }),
   shellComponent: Document,
