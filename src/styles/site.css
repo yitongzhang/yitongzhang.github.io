@@ -1,7 +1,8 @@
 @import 'tailwindcss' source('../');
 
 /*
- * Courier Prime Sans (Quote-Unquote Apps), cut down to Latin characters to load faster.
+ * Courier Prime Sans (Quote-Unquote Apps), cut down to Latin characters to load faster, plus
+ * our own ↗. Built by scripts/label_font.py.
  * Its licence, src/fonts/label-OFL.md, doesn't let changed versions keep that name.
  */
 @font-face {
