@@ -40,13 +40,16 @@ function Row({ date, className = 'mt-10', dateClassName = '', children }: { date
   )
 }
 
-/** Its date shows only while the project is hovered or its link has keyboard focus. Touch screens can't hover, so there it always shows. */
-function ProjectRow({ project, className = 'mt-10' }: { project: Project; className?: string }) {
+/**
+ * A project under a job is closer to its neighbors, and its date shows only while it's hovered or its link has
+ * keyboard focus. Touch screens can't hover, so there the date always shows.
+ */
+function ProjectRow({ project, underJob = false }: { project: Project; underJob?: boolean }) {
   return (
     <Row
       date={years([project])}
-      className={`group ${className}`}
-      dateClassName="[@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-has-focus-visible:opacity-100"
+      className={underJob ? 'group mt-7' : undefined}
+      dateClassName={underJob ? '[@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-has-focus-visible:opacity-100' : undefined}
     >
       <h3 className="mt-0">
         <ProjectName project={project} />
@@ -66,7 +69,7 @@ function ExperienceRows({ item }: { item: Experience }) {
         {item.description && <p className="mb-0">{item.description}</p>}
       </Row>
       {projects.map((project) => (
-        <ProjectRow key={project.name} project={project} className="mt-7" />
+        <ProjectRow key={project.name} project={project} underJob />
       ))}
     </section>
   )
