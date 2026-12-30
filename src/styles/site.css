@@ -84,11 +84,11 @@
     @apply list-decimal pl-10;
   }
 
-  /* Links take the color of the text around them. Only links in body text are underlined. */
+  /* Links take the color of the text around them. Body and label links are underlined, titles and footnote numbers aren't. */
   a {
     @apply underline;
   }
-  :is(h1, h2, h3, figcaption, sup, .text-title, .text-label) a {
+  :is(h1, h2, h3, sup, .text-title) a {
     @apply no-underline;
   }
 
