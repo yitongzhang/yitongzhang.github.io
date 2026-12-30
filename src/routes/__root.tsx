@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Asset, HeadContent, Outlet, Scripts, createRootRoute, useTags } from '@tanstack/react-router'
 import stylesheet from '../styles/site.css?url'
 import inlineStyles from '../styles/site.css?inline'
-import labelFont from '../fonts/PaperMono-Regular.woff2?url'
+import labelFont from '../fonts/label.woff2?url'
 import { favicon } from '../lib/favicon'
 import { SITE_URL } from '../lib/site'
 
