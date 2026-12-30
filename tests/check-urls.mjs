@@ -16,7 +16,14 @@ for (const file of readdirSync(postsDir)) {
   const to = source.match(/^permalink:\s*(\S+)/m)?.[1]
   if (from) moved.set(from, to).set(from.replace(/\.html$/, ''), to)
 }
+// The food and workout log and the email list were removed on purpose: their pages go home, the log's assets are gone.
+for (const path of ['/DIARY.html', '/log', '/log/', '/log/index.html', '/thanks', '/thanks.html']) moved.set(path, '/')
+const removed = new Set(['/assets/css/log.css', '/assets/js/log.js', '/assets/js/log-chart.js'])
+// Redrawn on purpose, so it only has to load. The old pages' icons in /img/favicon stay as they were.
+const redrawn = new Set(['/favicon.ico'])
 for (const entry of urls) {
+  if (redrawn.has(entry.path)) entry.sha256 = undefined
+  if (removed.has(entry.path)) Object.assign(entry, { status: 404, sha256: undefined })
   const to = moved.get(entry.path)
   if (to) Object.assign(entry, { status: 301, location: to })
 }
@@ -42,6 +49,15 @@ async function check(entry) {
 const failures = []
 for (let i = 0; i < urls.length; i += 16) {
   for (const result of await Promise.all(urls.slice(i, i + 16).map(check))) if (result) failures.push(result)
+}
+// A repeat visit sends the ETag back and must not get "not found" for an unchanged page.
+for (const path of ['/feed', '/oldsite/', '/2021/', '/2021/work']) {
+  const first = await fetch(base + path)
+  await first.body?.cancel()
+  const etag = first.headers.get('etag')
+  const repeat = await fetch(base + path, { headers: etag ? { 'If-None-Match': etag } : {} })
+  await repeat.body?.cancel()
+  if (!first.ok || !(repeat.ok || repeat.status === 304)) failures.push(`${path}: first visit ${first.status}, repeat visit ${repeat.status}`)
 }
 for (const f of failures) console.log(`FAIL ${f}`)
 console.log(failures.length ? `\n${failures.length} of ${urls.length} URLs failed` : `All ${urls.length} URLs answer as expected`)

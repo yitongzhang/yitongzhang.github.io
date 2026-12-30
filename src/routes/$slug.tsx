@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
-import { MailingList } from '../components/MailingList'
 import { getPost } from '../lib/content'
 import { seo } from '../lib/seo'
+import { longDate } from '../lib/site'
 
 // Posts live at /post-name. Their old /YYYY/MM/DD/slug.html URLs redirect here (src/server.ts).
 export const Route = createFileRoute('/$slug')({
@@ -15,15 +15,18 @@ export const Route = createFileRoute('/$slug')({
 function Post() {
   const post = Route.useLoaderData()
   return (
-    <Page byline={post}>
-      <div className="modalBackground" />
-      <div className="post-title-box">
+    <Page
+      footnote={
+        <>
+          This post was written on <time dateTime={post.ymd}>{longDate(post.ymd)}</time>
+          {post.location && ` in ${post.location}`}.
+        </>
+      }
+    >
+      <article>
         <h1>{post.title}</h1>
-      </div>
-      <div className="spacer16" />
-      <div className="post" dangerouslySetInnerHTML={{ __html: post.html }} />
-      <script src="/assets/js/modal.js" />
-      <MailingList />
+        <div dangerouslySetInnerHTML={{ __html: post.html }} />
+      </article>
     </Page>
   )
 }

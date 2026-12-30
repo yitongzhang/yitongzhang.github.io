@@ -1,42 +1,39 @@
 import type { ReactNode } from 'react'
 import { navigation } from '../lib/data'
-import { dayMonthYear } from '../lib/site'
-
-type Byline = { author: string | null; ymd: string; location: string | null }
+import { Container } from './Container'
 
 /**
- * Site chrome: navigation, the page, and the footer. Links are plain <a> tags
- * on purpose: pages load as full documents, like the old site, so page scripts
- * (image modal, diary tooltips) always run.
+ * Site chrome: header, the page, and the footer. Links are plain <a> tags on
+ * purpose: pages load as full documents, like the old site. `footnote` is a
+ * sentence about the page itself, shown first in the footer.
  */
-export function Page({ current, byline, children }: { current?: string; byline?: Byline; children: ReactNode }) {
+export function Page({ current, footnote, children }: { current?: string; footnote?: ReactNode; children: ReactNode }) {
   return (
     <>
-      <nav>
-        <div className="name">
-          <h5>
-            <a href="/">Yitong Zhang</a>
-          </h5>
-        </div>
-        <div className="links">
-          {navigation.map((item) => (
-            <h5 key={item.link}>
-              <a href={item.link} className={current === item.link ? 'current' : undefined}>
-                {item.name}
-              </a>
-            </h5>
-          ))}
-        </div>
-      </nav>
-      {children}
-      <footer>
-        <h6 className="footnote">
-          {byline?.author && `This post was written by ${byline.author} on ${dayMonthYear(byline.ymd)} in ${byline.location}. `}
-          Find me elsewhere on <a href="https://twitter.com/zhayitong">Twitter</a>, <a href="https://github.com/yitongzhang">Github</a>, and{' '}
-          <a href="https://www.linkedin.com/in/yitongzhang/">Linkedin</a>. Email me at zha.yitong@gmail.com, especially about HCI, design tooling, game design, crypto,
-          immigration, and finding hidden talent. This site was redesigned in 2021. View my old site <a href="/oldsite">here.</a>
-        </h6>
-      </footer>
+      <Container as="header" className="flex justify-between">
+        <a href="/" className="no-underline">Yitong Zhang</a>
+        <nav>
+          <ul className="mb-0 flex list-none gap-4 pl-0">
+            {navigation.map((item) => (
+              <li key={item.link}>
+                <a href={item.link} className="no-underline" aria-current={current === item.link ? 'page' : undefined}>
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Container>
+      <Container as="main">{children}</Container>
+      <Container as="footer" className="mt-12">
+        <p className="text-label text-muted">
+          {footnote && <>{footnote} </>}
+          This blog rarely updates. Please use <a href="/feed.xml">RSS</a> to get updates. Find me elsewhere on <a href="https://twitter.com/zhayitong">Twitter</a>,{' '}
+          <a href="https://github.com/yitongzhang">Github</a>, and <a href="https://www.linkedin.com/in/yitongzhang/">Linkedin</a>. Reach me at{' '}
+          <a href="mailto:zha.yitong@gmail.com" data-copy="zha.yitong@gmail.com">zha.yitong@gmail.com</a> – I unironically love long emails from strangers. This
+          site was redesigned in 2026. View my old site <a href="/2021/">here</a>.
+        </p>
+      </Container>
     </>
   )
 }
