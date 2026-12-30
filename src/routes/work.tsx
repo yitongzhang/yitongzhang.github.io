@@ -18,6 +18,18 @@ function years(items: Partial<Project>[]) {
   return from === to ? from : `${from}–${to}`
 }
 
+/** A project's name, linked and followed by a small arrow when the project has a link. */
+function ProjectName({ project }: { project: Project }) {
+  if (!project.link) return project.name
+  return (
+    <a href={project.link}>
+      {project.name}{' '}
+      {/* \uFE0E keeps phones from drawing the arrow as an emoji. */}
+      <span aria-hidden="true" className="text-label text-muted">{'↗\uFE0E'}</span>
+    </a>
+  )
+}
+
 /** Dates on the left, everything else on the right. */
 function Row({ date, children }: { date: string; children: ReactNode }) {
   return (
@@ -37,7 +49,7 @@ function ExperienceRow({ item }: { item: Experience }) {
       {projects.map((project) => (
         <section key={project.name} className="mt-7">
           <h3 className="mt-0 mb-1">
-            {project.name} <span className="ml-1 whitespace-nowrap text-label text-muted">{years([project])}</span>
+            <ProjectName project={project} /> <span className="ml-1 whitespace-nowrap text-label text-muted">{years([project])}</span>
           </h3>
           <p className="mb-0">{project.description}</p>
         </section>
@@ -57,7 +69,9 @@ function Work() {
       <h2 className="mt-12 mb-6">Projects</h2>
       {projects.map((project) => (
         <Row key={project.name} date={years([project])}>
-          <h3 className="mt-0">{project.name}</h3>
+          <h3 className="mt-0">
+            <ProjectName project={project} />
+          </h3>
           <p className="mb-0">{project.description}</p>
         </Row>
       ))}

@@ -5,6 +5,7 @@ import workYml from '../../_data/work.yml?raw'
 export type NavItem = { name: string; link: string }
 export type Project = {
   company?: string
+  link?: string
   name: string
   description: string
   startDate: string
