@@ -69,7 +69,7 @@ function colorSet(tab: Rgb, minContrast: number, step: number): string {
 const LIGHT = colorSet([1, 1, 1], 1.97, -0.001)
 const DARK = colorSet([60 / 255, 60 / 255, 60 / 255], 3, 0.001)
 
-export const faviconShift = `if (!/Apple/.test(navigator.vendor) && matchMedia('(prefers-reduced-motion: no-preference) and (any-pointer: fine)').matches)
+const script = `if (!/Apple/.test(navigator.vendor) && matchMedia('(prefers-reduced-motion: no-preference) and (any-pointer: fine)').matches)
   addEventListener('load', () => {
     const canvas = document.createElement('canvas')
     canvas.width = canvas.height = 32
@@ -108,3 +108,12 @@ export const faviconShift = `if (!/Apple/.test(navigator.vendor) && matchMedia('
       requestAnimationFrame(draw)
     })
   })`
+
+export const dot = {
+  links: [
+    // The dot is 13px wide, centered in the 16px icon.
+    { rel: 'icon', href: '/favicon-dot.ico', sizes: '32x32' },
+    { rel: 'icon', type: 'image/svg+xml', href: '/favicon-dot.svg', sizes: 'any' },
+  ],
+  script,
+}

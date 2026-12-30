@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Asset, HeadContent, Outlet, Scripts, createRootRoute, useTags } from '@tanstack/react-router'
 import stylesheet from '../styles/site.css?url'
 import inlineStyles from '../styles/site.css?inline'
-import { faviconShift } from '../lib/faviconShift'
+import { favicon } from '../lib/favicon'
 import { SITE_URL } from '../lib/site'
 
 // Browsers that support it fetch a page when its link is hovered or pressed, so
@@ -22,10 +22,7 @@ export const Route = createRootRoute({
     ],
     links: [
       ...(import.meta.env.DEV ? [{ rel: 'stylesheet', href: stylesheet }] : []),
-      // An orange dot, 13px wide, centered in the 16px icon.
-      // Browsers hold on to icons, so raise v when the dot changes.
-      { rel: 'icon', href: '/favicon.ico?v=4', sizes: '32x32' },
-      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=4', sizes: 'any' },
+      ...favicon.links,
       { rel: 'apple-touch-icon', sizes: '180x180', href: '/img/favicon/apple-touch-icon.png' },
       { rel: 'manifest', href: '/img/favicon/manifest.json' },
       { rel: 'alternate', type: 'application/atom+xml', href: `${SITE_URL}/feed.xml` },
@@ -60,7 +57,7 @@ function Document({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <script dangerouslySetInnerHTML={{ __html: faviconShift }} />
+        <script dangerouslySetInnerHTML={{ __html: favicon.script }} />
         {import.meta.env.DEV && <Scripts />}
       </body>
     </html>
