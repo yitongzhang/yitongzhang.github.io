@@ -1,9 +1,12 @@
 @import 'tailwindcss' source('../');
 
-/* Latin characters only, cut down from the full font to load faster. Licence: src/fonts/PaperMono-OFL.txt */
+/*
+ * Courier Prime Sans (Quote-Unquote Apps), cut down to Latin characters to load faster.
+ * Its licence, src/fonts/label-OFL.md, doesn't let changed versions keep that name.
+ */
 @font-face {
-  font-family: 'Paper Mono';
-  src: url('../fonts/PaperMono-Regular.woff2') format('woff2');
+  font-family: 'Site Label';
+  src: url('../fonts/label.woff2') format('woff2');
   font-display: swap;
 }
 
@@ -12,7 +15,7 @@
   --container-content: 560px;
 
   --font-sans: system-ui, sans-serif;
-  --font-label: 'Paper Mono', ui-monospace, monospace;
+  --font-label: 'Site Label', ui-monospace, monospace;
 
   --color-ink: #1a1a1a; /* titles */
   --color-copy: #333333; /* body */
@@ -31,7 +34,7 @@
   --text-body: 0.875rem; /* 14px: everything else */
   --text-body--line-height: 1.4;
 
-  --text-label: 0.75rem; /* 12px Paper Mono, with text-muted: dates, captions, footer */
+  --text-label: 0.75rem; /* 12px mono, with text-muted: dates, captions, footer */
   --text-label--line-height: 1.5;
 }
 
