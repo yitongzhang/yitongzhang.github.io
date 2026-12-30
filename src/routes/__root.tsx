@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Asset, HeadContent, Outlet, Scripts, createRootRoute, useTags } from '@tanstack/react-router'
 import stylesheet from '../styles/site.css?url'
 import inlineStyles from '../styles/site.css?inline'
+import labelFont from '../fonts/PaperMono-Regular.woff2?url'
 import { favicon } from '../lib/favicon'
 import { SITE_URL } from '../lib/site'
 
@@ -31,6 +32,8 @@ export const Route = createRootRoute({
     ],
     links: [
       ...(import.meta.env.DEV ? [{ rel: 'stylesheet', href: stylesheet }] : []),
+      // Every page has label text, so fetch its font right away.
+      { rel: 'preload', as: 'font', type: 'font/woff2', href: labelFont, crossOrigin: 'anonymous' },
       ...favicon.links,
       { rel: 'apple-touch-icon', sizes: '180x180', href: '/img/favicon/apple-touch-icon.png' },
       { rel: 'manifest', href: '/img/favicon/manifest.json' },

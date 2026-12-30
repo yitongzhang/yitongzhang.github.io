@@ -1,10 +1,18 @@
 @import 'tailwindcss' source('../');
 
+/* Latin characters only, cut down from the full font to load faster. Licence: src/fonts/PaperMono-OFL.txt */
+@font-face {
+  font-family: 'Paper Mono';
+  src: url('../fonts/PaperMono-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
 @theme {
   /* mx-auto max-w-content, used through <Container>. */
   --container-content: 560px;
 
   --font-sans: system-ui, sans-serif;
+  --font-label: 'Paper Mono', ui-monospace, monospace;
 
   --color-ink: #1a1a1a; /* titles */
   --color-copy: #333333; /* body */
@@ -23,8 +31,13 @@
   --text-body: 0.875rem; /* 14px: everything else */
   --text-body--line-height: 1.4;
 
-  --text-caption: 0.75rem; /* 12px, with text-muted: dates, captions, footer */
-  --text-caption--line-height: 1.5;
+  --text-label: 0.75rem; /* 12px Paper Mono, with text-muted: dates, captions, footer */
+  --text-label--line-height: 1.5;
+}
+
+/* Adds the font to the size and line height that text-label gets from the scale above. */
+@utility text-label {
+  font-family: var(--font-label);
 }
 
 /*
@@ -72,7 +85,7 @@
   a {
     @apply underline;
   }
-  :is(h1, h2, h3, figcaption, sup, .text-title, .text-caption) a {
+  :is(h1, h2, h3, figcaption, sup, .text-title, .text-label) a {
     @apply no-underline;
   }
 
@@ -81,11 +94,11 @@
   }
 
   figcaption {
-    @apply text-caption text-muted;
+    @apply text-label text-muted;
   }
 
   sup {
-    @apply text-caption leading-none;
+    @apply text-label leading-none;
   }
 
   pre {
