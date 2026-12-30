@@ -1,97 +1,105 @@
-- name: Runner
-  company: Runner
-  description: I co-founded Runner. We make an AI agent that collects bad debt. Yes, really. It's pretty amazing actually
-  startDate: 2026-01-01
-  endDate: Now
-  images: [assets/img/screenshot-runner.jpg]
+# Work page. An experience can have its own description, a list of projects, or both.
+# Its dates cover everything in it, so one with only projects needs no dates of its own.
+experience:
+  - name: Runner
+    company: Runner
+    description: I co-founded Runner. We make an AI agent that collects bad debt. Yes, really. It's pretty amazing actually
+    startDate: 2026-01-01
+    endDate: Now
+    images: [assets/img/screenshot-runner.jpg]
+    projects:
+      - name: Agora
+        company: Agora
+        description: I co-founded Agora – a public governance infrastructure product for onchain communities who really care about doing things right.
+        startDate: 2022-06-01
+        endDate: Now
+        images: [assets/img/screenshot-agora.jpg]
 
-- name: Agora
-  company: Agora
-  description: I co-founded Agora – a public governance infrastructure product for onchain communities who really care about doing things right. 
-  startDate: 2022-06-01
-  endDate: Now
-  images: [assets/img/screenshot-agora.jpg]
+  - name: Coinbase
+    projects:
+      - name: Coinbase speculative projects
+        company: Coinbase
+        description: After my stint on design systems, I spent a year working on various speculative projects. Some of which, like ETH2 staking, have shipped, while others remain in the works. I hope to share them here one day.
+        startDate: 2021-01-01
+        endDate: 2021-02-04
+        images: [assets/img/screenshot-cbmor.jpg]
 
-- name: Vector DAO
-  company: Vector DAO
-  description: I co-founded Vector DAO, a collective of designers in crypto. Our mission is to accelerate the mainstream adoption of crypto protocols through design and investment.
-  startDate: 2021-09-01
-  endDate: Now
-  images: [assets/img/screenshot-vector.jpg]
+      - name: Coinbase Design System
+        company: Coinbase
+        description: Right after the the mobile rewrite, I worked on the design system supporting the new app. This work has since been taken over by a larger team, and is growing to encompass all Coinbase products.
+        startDate: 2020-03-01
+        endDate: 2020-12-31
+        images: [assets/img/screenshot-ds.jpg]
 
-- name: Demos & Chill
-  company: Demos & Chill
-  description: I co-created Demos & Chill community, which hosts a series of demo events for hackers and designers in SF. Check out a list of past demos at demos.club.
-  startDate: 2023-01-01
-  endDate: Now
-  images: [assets/img/screenshot-demos.jpg]
+      - name: Coinbase mobile rewrite
+        company: Coinbase
+        description: For six months, I PM'ed the react native rewrite of the Coinbase Android app. We also used this opportunity to greenfield a new design system, which later became my whole focus.
+        startDate: 2020-01-09
+        endDate: 2020-07-09
+        images: [assets/img/screenshot-rn.jpg]
 
-- name: Coinbase speculative projects
-  company: Coinbase
-  description: After my stint on design systems, I spent a year working on various speculative projects. Some of which, like ETH2 staking, have shipped, while others remain in the works. I hope to share them here one day.
-  startDate: 2021-01-01
-  endDate: 2021-02-04
-  images: [assets/img/screenshot-cbmor.jpg]
+      - name: Coinbase core product
+        company: Coinbase
+        description: I worked on the consumer core product team at Coinbase, and its predecessor team before that. During my two years there, our team was focused on trading, engagement, and architecture – which meant we got to work on almost every feature in the logged in experience.
+        startDate: 2018-03-01
+        endDate: 2020-01-09
+        images: [assets/img/screenshot-core.jpg]
 
-- name: Coinbase Design System
-  company: Coinbase
-  description: Right after the the mobile rewrite, I worked on the design system supporting the new app. This work has since been taken over by a larger team, and is growing to encompass all Coinbase products.
-  startDate: 2020-03-01
-  endDate: 2020-12-31
-  images: [assets/img/screenshot-ds.jpg]
+  - name: Client work
+    projects:
+      - name: Google Grasshopper
+        company: O/M Studio
+        description: Grasshopper is the code learning app for everyone. Our studio worked with the team for 11 months to design a complete mobile coding environment from the ground up. The project is currently in beta.
+        startDate: 2016-10-01
+        endDate: 2018-03-01
+        images: [assets/img/screenshot-gh.jpg]
 
-- name: Coinbase mobile rewrite
-  company: Coinbase
-  description: For six months, I PM'ed the react native rewrite of the Coinbase Android app. We also used this opportunity to greenfield a new design system, which later became my whole focus.
-  startDate: 2020-01-09
-  endDate: 2020-07-09
-  images: [assets/img/screenshot-rn.jpg]
+      - name: Google Soli
+        company: O/M Studio
+        description: Project Soli is developing a new interaction sensor using radar technology. I worked with the team to demonstrate use cases for the chip. My work is super crazy NDA, so here are some public explainer videos.
+        startDate: 2018-01-01
+        endDate: 2018-03-01
+        images: [assets/img/screenshot-soli.jpg]
 
-- name: Coinbase core product
-  company: Coinbase
-  description: I worked on the consumer core product team at Coinbase, and its predecessor team before that. During my two years there, our team was focused on trading, engagement, and architecture – which meant we got to work on almost every feature in the logged in experience.
-  startDate: 2018-03-01
-  endDate: 2020-01-09
-  images: [assets/img/screenshot-core.jpg]
+      - name: Google Skybound
+        company: O/M Studio
+        description: Skybound is building tools for the drone industry. We helped the team design their MVP web product. Then we worked them to paint the vision of future features.
+        startDate: 2017-06-01
+        endDate: 2017-09-01
+        images: [assets/img/screenshot-sb.jpg]
 
-- name: Autoflow
-  company: Yitong & David
-  description: Autoflow is a figma plugin that makes it easy to draw flows. Select 2 shapes while the plugin is running, and a line will connect them automatically. David and I worked with the beta Figma API and were subsequently featured at the Figma plugins launch event.
-  startDate: 2019-09-01
-  endDate: Now
-  images: [assets/img/screenshot-autoflow.jpg]
+  - name: Hemingly
+    company: Yitong & Charlie
+    description: Hemingly was a startup I co-founded to help companies get their paperwork done quickly and cheaply. We built a hiring, training and distribution system to manage a global workforce.
+    startDate: 2014-05-01
+    endDate: 2015-12-01
+    images: [assets/img/screenshot-hl.jpg]
 
-- name: Goodweb.design
-  company: Yitong & Charlie
-  description: Goodweb.design curates, tags and sorts well-designed landing pages. Our aim is to help designers, marketers, and product builders of all stripes learn from best web design practices.
-  startDate: 2017-08-01
-  endDate: Now
-  images: [assets/img/screenshot-gwd.jpg]
+projects:
+  - name: Vector DAO
+    company: Vector DAO
+    description: I co-founded Vector DAO, a collective of designers in crypto. Our mission is to accelerate the mainstream adoption of crypto protocols through design and investment.
+    startDate: 2021-09-01
+    endDate: Now
+    images: [assets/img/screenshot-vector.jpg]
 
-- name: Google Grasshopper
-  company: O/M Studio
-  description: Grasshopper is the code learning app for everyone. Our studio worked with the team for 11 months to design a complete mobile coding environment from the ground up. The project is currently in beta.
-  startDate: 2016-10-01
-  endDate: 2018-03-01
-  images: [assets/img/screenshot-gh.jpg]
+  - name: Demos & Chill
+    company: Demos & Chill
+    description: I co-created Demos & Chill community, which hosts a series of demo events for hackers and designers in SF. Check out a list of past demos at demos.club.
+    startDate: 2023-01-01
+    endDate: Now
+    images: [assets/img/screenshot-demos.jpg]
 
-- name: Google Soli
-  company: O/M Studio
-  description: Project Soli is developing a new interaction sensor using radar technology. I worked with the team to demonstrate use cases for the chip. My work is super crazy NDA, so here are some public explainer videos.
-  startDate: 2018-01-01
-  endDate: 2018-03-01
-  images: [assets/img/screenshot-soli.jpg]
+  - name: Autoflow
+    company: Yitong & David
+    description: Autoflow is a figma plugin that makes it easy to draw flows. Select 2 shapes while the plugin is running, and a line will connect them automatically. David and I worked with the beta Figma API and were subsequently featured at the Figma plugins launch event.
+    startDate: 2019-09-01
+    endDate: Now
+    images: [assets/img/screenshot-autoflow.jpg]
 
-- name: Google Skybound
-  company: O/M Studio
-  description: Skybound is building tools for the drone industry. We helped the team design their MVP web product. Then we worked them to paint the vision of future features.
-  startDate: 2017-06-01
-  endDate: 2017-09-01
-  images: [assets/img/screenshot-sb.jpg]
-
-- name: Hemingly
-  company: Yitong & Charlie
-  description: Hemingly was a startup I co-founded to help companies get their paperwork done quickly and cheaply. We built a hiring, training and distribution system to manage a global workforce.
-  startDate: 2014-05-01
-  endDate: 2015-12-01
-  images: [assets/img/screenshot-hl.jpg]
+  - name: Goodweb.design
+    company: Yitong & Charlie
+    description: Goodweb.design curates, tags and sorts well-designed landing pages. Our aim is to help designers, marketers, and product builders of all stripes learn from best web design practices.
+    startDate: 2017-08-01
+    endDate: Now
+    images: [assets/img/screenshot-gwd.jpg]

@@ -3,14 +3,16 @@ import navigationYml from '../../_data/navigation.yml?raw'
 import workYml from '../../_data/work.yml?raw'
 
 export type NavItem = { name: string; link: string }
-export type WorkItem = {
-  name: string
+export type Project = {
   company?: string
+  name: string
   description: string
   startDate: string
-  endDate: string
+  endDate: string // a date, or "Now"
   images: string[]
 }
+export type Experience = { name: string; projects?: Project[] } & Partial<Project>
+export type Work = { experience: Experience[]; projects: Project[] }
 
 export const navigation: NavItem[] = parse(navigationYml)
-export const work: WorkItem[] = parse(workYml)
+export const work: Work = parse(workYml)
