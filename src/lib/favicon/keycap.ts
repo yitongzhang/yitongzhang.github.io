@@ -19,8 +19,6 @@ const url = (svg: string) => 'data:image/svg+xml,' + encodeURIComponent(svg.trim
 const script = `if (!/Apple/.test(navigator.vendor)) {
   const title = document.title
   const chrome = /Google/.test(navigator.vendor)
-  const link = document.createElement('link')
-  link.rel = 'icon'
   const held = new Set()
   let isDown = false, pressedAt, downTimer, upTimer, repaintUntil = 0, marked = false
   const repaint = () => {
@@ -33,10 +31,10 @@ const script = `if (!/Apple/.test(navigator.vendor)) {
   const show = (down) => {
     if (down === isDown) return
     isDown = down
-    link.href = down ? '${url(down)}' : '${url(up)}'
-    // The page's own icons have to go first, or Chrome ignores the first press.
+    // Reuse the page's own SVG icon: Chrome can miss the first press if a new one is added.
+    const link = document.querySelector('link[rel=icon][type="image/svg+xml"]')
     document.querySelectorAll('link[rel=icon]').forEach((other) => other === link || other.remove())
-    if (!link.isConnected) document.head.append(link)
+    link.href = down ? '${url(down)}' : '${url(up)}'
     if (chrome) {
       if (!repaintUntil) requestAnimationFrame(repaint)
       repaintUntil = performance.now() + 150
@@ -49,7 +47,8 @@ const script = `if (!/Apple/.test(navigator.vendor)) {
     upTimer = setTimeout(show, 80 - (performance.now() - pressedAt), false)
   }
   addEventListener('keydown', (event) => {
-    if (event.repeat) return
+    // Shortcuts don't count, or refreshing presses the key just before Chrome's own loading animation.
+    if (event.repeat || event.metaKey || event.ctrlKey || event.key === 'F5') return
     held.add(event.code)
     clearTimeout(downTimer)
     clearTimeout(upTimer)
@@ -76,7 +75,9 @@ const script = `if (!/Apple/.test(navigator.vendor)) {
 export const keycap = {
   links: [
     { rel: 'icon', href: '/favicon.ico?v=5', sizes: '32x32' },
-    { rel: 'icon', type: 'image/svg+xml', href: '/favicon-keycap.svg', sizes: 'any' },
+    // Inlined so it's there as soon as the page is. As a file, a first visit showed Chrome's
+    // globe growing to full size before the keycap replaced it.
+    { rel: 'icon', type: 'image/svg+xml', href: url(up), sizes: 'any' },
   ],
   script,
 }
