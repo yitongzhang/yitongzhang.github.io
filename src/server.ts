@@ -31,7 +31,8 @@ async function asset(env: Env, request: Request, pathname: string): Promise<Resp
   const url = new URL(request.url)
   url.pathname = pathname
   const response = await env.ASSETS.fetch(new Request(url, request))
-  return response.ok ? response : null
+  // 304 means the visitor's copy is still current, not that the file is missing.
+  return response.ok || response.status === 304 ? response : null
 }
 
 export async function serveLegacy(request: Request, env: Env): Promise<Response | null> {

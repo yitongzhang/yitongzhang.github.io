@@ -43,6 +43,15 @@ const failures = []
 for (let i = 0; i < urls.length; i += 16) {
   for (const result of await Promise.all(urls.slice(i, i + 16).map(check))) if (result) failures.push(result)
 }
+// A repeat visit sends the ETag back and must not get "not found" for an unchanged page.
+for (const path of ['/feed', '/oldsite/', '/2021/', '/2021/work']) {
+  const first = await fetch(base + path)
+  await first.body?.cancel()
+  const etag = first.headers.get('etag')
+  const repeat = await fetch(base + path, { headers: etag ? { 'If-None-Match': etag } : {} })
+  await repeat.body?.cancel()
+  if (!first.ok || !(repeat.ok || repeat.status === 304)) failures.push(`${path}: first visit ${first.status}, repeat visit ${repeat.status}`)
+}
 for (const f of failures) console.log(`FAIL ${f}`)
 console.log(failures.length ? `\n${failures.length} of ${urls.length} URLs failed` : `All ${urls.length} URLs answer as expected`)
 process.exit(failures.length ? 1 : 0)
