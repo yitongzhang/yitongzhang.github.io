@@ -31,18 +31,23 @@ function ProjectName({ project }: { project: Project }) {
 }
 
 /** Dates on the left, everything else on the right. */
-function Row({ date, className = 'mt-10', children }: { date: string; className?: string; children: ReactNode }) {
+function Row({ date, className = 'mt-10', dateClassName = '', children }: { date: string; className?: string; dateClassName?: string; children: ReactNode }) {
   return (
     <div className={`${className} grid grid-cols-[115px_1fr] items-baseline sm:grid-cols-[130px_1fr]`}>
-      <span className="text-label text-muted">{date}</span>
+      <span className={`text-label text-muted ${dateClassName}`.trim()}>{date}</span>
       <div>{children}</div>
     </div>
   )
 }
 
-function ProjectRow({ project, className }: { project: Project; className?: string }) {
+/** Its date shows only while the project is hovered or its link has keyboard focus. Touch screens can't hover, so there it always shows. */
+function ProjectRow({ project, className = 'mt-10' }: { project: Project; className?: string }) {
   return (
-    <Row date={years([project])} className={className}>
+    <Row
+      date={years([project])}
+      className={`group ${className}`}
+      dateClassName="[@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-has-focus-visible:opacity-100"
+    >
       <h3 className="mt-0">
         <ProjectName project={project} />
       </h3>
