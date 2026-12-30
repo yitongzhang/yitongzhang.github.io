@@ -31,7 +31,7 @@ export function Page({ current, footnote, children }: { current?: string; footno
           This blog rarely updates. Please use <a href="/feed.xml">RSS</a> to get updates. Find me elsewhere on <a href="https://twitter.com/zhayitong">Twitter</a>,{' '}
           <a href="https://github.com/yitongzhang">Github</a>, and <a href="https://www.linkedin.com/in/yitongzhang/">Linkedin</a>. Reach me at{' '}
           <a href="mailto:zha.yitong@gmail.com" data-copy="zha.yitong@gmail.com">zha.yitong@gmail.com</a> – I unironically love long emails from strangers. This
-          site was redesigned in 2026. View my old site <a href="/oldsite">here</a>.
+          site was redesigned in 2026. View my old site <a href="/2021/">here</a>.
         </p>
       </Container>
     </>
