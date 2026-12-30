@@ -10,10 +10,10 @@ export const Route = createFileRoute('/work')({
   component: Work,
 })
 
-/** "2019–2022", "2022–Now", or just "2021" when it started and ended the same year. */
+/** "2019–2022", "2022–NOW", or just "2021" when it started and ended the same year. */
 function years(start: string, end: string) {
   const from = start.slice(0, 4)
-  const to = end.slice(0, 4) // the year, or "Now" as it is
+  const to = end === 'Now' ? 'NOW' : end.slice(0, 4)
   return from === to ? from : `${from}–${to}`
 }
 
