@@ -1,6 +1,6 @@
 # zhayitong.com
 
-Yitong's personal site: writing, work, and a public food and workout log.
+Yitong's personal site: writing and work.
 
 Built with [TanStack Start](https://tanstack.com/start) (React) and deployed to
 Cloudflare Workers. Every page is prerendered to a static file at build time.
@@ -10,11 +10,12 @@ Cloudflare Workers. Every page is prerendered to a static file at build time.
 | Path | What it is |
 | --- | --- |
 | `_posts/` | Blog posts in Markdown. Each has an explicit `permalink:` of the form `/post-name`; older ones also have an `old_permalink:` that redirects to it. |
-| `_data/` | Site data: work history, navigation, and the diary (`diary.json`, `diary_display.yml`, see `DIARY.md`). |
+| `_data/` | Site data: work history, and navigation. `diary.json` and `diary_display.yml` are the food and workout records; no page shows them (see `DIARY.md`). |
 | `src/routes/` | Pages. File names map to URLs, e.g. `work.tsx` is `/work` and `game[.]html.tsx` is `/game.html`. |
-| `src/lib/` | Markdown pipeline, content loading, feed/SEO helpers, the diary table renderer. |
+| `src/lib/` | Markdown pipeline, content loading, feed/SEO helpers. |
 | `src/server.ts` | Worker entry: serves files with GitHub Pages' URL rules, then hands off to TanStack Start. |
-| `public/` | Files served as-is: images, fonts, scripts, and `/oldsite/`. |
+| `src/styles/site.css` | Tailwind setup: the type scale, colors and content width, plus default styles for plain tags so Markdown posts match. |
+| `public/` | Files served as-is: images, scripts, and `/oldsite/`. The old fonts and `modal.js` are unused and stay only so their URLs keep working. |
 | `tests/` | Checks that every old URL and the feed still behave as before. |
 
 ## Commands
@@ -29,6 +30,11 @@ npm run check:feed   # feed ids/dates vs. the old feed (after a build)
 npm run check:urls -- http://localhost:4173   # every old URL, against a running preview
 npm run deploy       # build and deploy with wrangler
 ```
+
+## Speed
+
+- Built pages are plain HTML with the CSS inside them. React is used to write them, but isn't sent to visitors. If a page ever needs to be interactive, see `StaticHead` in `src/routes/__root.tsx`.
+- Put full-size images in `public/assets` and link them as normal. `scripts/images.mjs` makes the smaller copies that pages load (in `public/_img`, not committed).
 
 ## Rules that keep old links and feed readers happy
 

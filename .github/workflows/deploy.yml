@@ -1,5 +1,4 @@
-# Publishes the site to the zhayitong-site Cloudflare Worker on every push to master,
-# including the /log/ diary commits that update _data/diary.json.
+# Publishes the site to the zhayitong-site Cloudflare Worker on every push to master.
 name: Deploy
 
 on:

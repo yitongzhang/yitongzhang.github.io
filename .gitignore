@@ -8,3 +8,4 @@ dist
 .env
 .dev.vars*
 !.dev.vars.example
+public/_img

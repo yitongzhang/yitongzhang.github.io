@@ -1,0 +1,111 @@
+@import 'tailwindcss' source('../');
+
+/*
+ * Courier Prime Sans (Quote-Unquote Apps), cut down to Latin characters to load faster, plus
+ * our own ↗. Built by scripts/label_font.py.
+ * Its licence, src/fonts/label-OFL.md, doesn't let changed versions keep that name.
+ */
+@font-face {
+  font-family: 'Site Label';
+  src: url('../fonts/label.woff2') format('woff2');
+  font-display: swap;
+}
+
+@theme {
+  /* mx-auto max-w-content, used through <Container>. */
+  --container-content: 560px;
+
+  --font-sans: system-ui, sans-serif;
+  --font-label: 'Site Label', ui-monospace, monospace;
+
+  --color-ink: #1a1a1a; /* titles */
+  --color-copy: #333333; /* body */
+  --color-muted: #6b6b6b;
+
+  /*
+   * Type scale. Every piece of text is one of these three styles: Tailwind's own (text-xl
+   * and so on) are switched off so nothing drifts from the scale.
+   */
+  --text-*: initial;
+
+  --text-title: 0.875rem; /* 14px medium: every heading */
+  --text-title--line-height: 1.25;
+  --text-title--font-weight: 500;
+
+  --text-body: 0.875rem; /* 14px: everything else */
+  --text-body--line-height: 1.4;
+
+  --text-label: 0.75rem; /* 12px mono, with text-muted: dates, captions, footer */
+  --text-label--line-height: 1.5;
+}
+
+/* Adds the font to the size and line height that text-label gets from the scale above. */
+@utility text-label {
+  font-family: var(--font-label);
+}
+
+/*
+ * Defaults for plain tags. Markdown posts have no classes, so this is how they
+ * get the same scale as the React pages. Utilities on an element still win.
+ */
+@layer base {
+  body {
+    @apply mx-4 my-2 sm:mt-8 font-sans text-body text-copy;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-title text-ink text-balance;
+  }
+
+  h1 {
+    @apply mt-12 mb-6;
+  }
+
+  h2 {
+    @apply mt-10 mb-1;
+  }
+
+  h3 {
+    @apply mt-7 mb-1;
+  }
+
+  p,
+  ul,
+  ol {
+    @apply mb-4;
+  }
+
+  ul {
+    @apply list-disc pl-10;
+  }
+
+  ol {
+    @apply list-decimal pl-10;
+  }
+
+  /* Links take the color of the text around them. Body and label links are underlined, titles and footnote numbers aren't. */
+  a {
+    @apply underline;
+  }
+  :is(h1, h2, h3, sup, .text-title) a {
+    @apply no-underline;
+  }
+
+  figure {
+    @apply my-4;
+  }
+
+  figcaption {
+    @apply text-label text-muted;
+  }
+
+  sup {
+    @apply text-label leading-none;
+  }
+
+  pre {
+    @apply overflow-x-auto;
+  }
+}

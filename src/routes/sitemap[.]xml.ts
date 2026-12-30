@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { posts } from '../lib/posts'
 import { SITE_URL, isoMidnight } from '../lib/site'
 
-const PAGES = ['/about', '/game.html', '/log/', '/', '/thanks.html', '/work']
+const PAGES = ['/about', '/game.html', '/', '/work']
 
 function renderSitemap() {
   const url = (path: string, lastmod?: string) =>

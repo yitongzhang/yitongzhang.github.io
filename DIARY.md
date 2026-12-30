@@ -1,5 +1,8 @@
 # Public food & workout diary
 
+> The site no longer has a `/log/` page, and `scripts/test_log.js` is gone. The data and
+> `scripts/diary.py` still work; skip any step below that mentions the page or that test.
+
 `_data/diary.json` on `master` is the canonical **public diary**. The site renders it at
 <https://zhayitong.com/log/>. There is no backend, database, credential in the site,
 or second locally authoritative diary. Temporary local files are working copies.

@@ -1,13 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '../components/Page'
-import { MailingList } from '../components/MailingList'
+import { TitleRow } from '../components/TitleRow'
 import { getPostList } from '../lib/content'
 import { seo } from '../lib/seo'
-import { monthYear } from '../lib/site'
 
 export const Route = createFileRoute('/')({
   loader: () => getPostList(),
-  head: () => seo({ title: 'Blog', path: '/' }),
+  head: () => seo({ title: 'Yitong Zhang', path: '/' }),
   component: Writing,
 })
 
@@ -15,19 +14,21 @@ function Writing() {
   const posts = Route.useLoaderData()
   return (
     <Page current="/">
-      <h1 className="pageHeader">Writing</h1>
+      <h1>Writing</h1>
       {posts.map((post) => (
-        <section key={post.permalink}>
-          <a href={post.permalink}>
-            <div className="main-title-box">
-              <h2>{post.title}</h2>
-              <h5>{monthYear(post.ymd)}</h5>
-            </div>
-            <div dangerouslySetInnerHTML={{ __html: post.excerptHtml }} />
-          </a>
-        </section>
+        <article key={post.permalink} className="relative">
+          <TitleRow
+            title={
+              // after: stretches the title's link over the whole post, so the date and excerpt are clickable too.
+              <a href={post.permalink} className="after:absolute after:inset-0">
+                {post.title}
+              </a>
+            }
+            date={<time dateTime={post.ymd}>{post.ymd.slice(0, 4)}</time>}
+          />
+          <div className="[&_a]:relative [&_a]:z-10" dangerouslySetInnerHTML={{ __html: post.excerptHtml }} />
+        </article>
       ))}
-      <MailingList />
     </Page>
   )
 }
