@@ -28,9 +28,10 @@ export function Page({ current, footnote, children }: { current?: string; footno
       <Container as="footer" className="mt-12">
         <p className="text-label text-muted">
           {footnote && <>{footnote} </>}
-          This blog rarely updates. Subscribe to get new posts via <a href="/feed.xml">RSS</a>. Find me elsewhere on <a href="https://twitter.com/zhayitong">Twitter</a>, <a href="https://github.com/yitongzhang">Github</a>, and{' '}
-          <a href="https://www.linkedin.com/in/yitongzhang/">Linkedin</a>. Email me at zha.yitong@gmail.com, especially about HCI, design tooling, game design, crypto,
-          immigration, and finding hidden talent. This site was redesigned in 2021. View my old site <a href="/oldsite">here.</a>
+          This blog rarely updates. Please use <a href="/feed.xml">RSS</a> to get updates. Find me elsewhere on <a href="https://twitter.com/zhayitong">Twitter</a>,{' '}
+          <a href="https://github.com/yitongzhang">Github</a>, and <a href="https://www.linkedin.com/in/yitongzhang/">Linkedin</a>. Reach me at{' '}
+          <a href="mailto:zha.yitong@gmail.com" data-copy="zha.yitong@gmail.com">zha.yitong@gmail.com</a> – I unironically love long emails from strangers. This
+          site was redesigned in 2026. View my old site <a href="/oldsite">here</a>.
         </p>
       </Container>
     </>

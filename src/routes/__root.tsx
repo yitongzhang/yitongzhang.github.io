@@ -21,6 +21,14 @@ const ANALYTICS = `addEventListener('load', () => setTimeout(() => {
   document.head.append(script)
 }))`
 
+// Clicking a link with data-copy copies that text. If the browser can't copy, the link opens as usual.
+const COPY = `document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[data-copy]')
+  if (!link || !navigator.clipboard) return
+  event.preventDefault()
+  navigator.clipboard.writeText(link.dataset.copy).catch(() => { location.href = link.href })
+})`
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -44,6 +52,7 @@ export const Route = createRootRoute({
     scripts: [
       { type: 'speculationrules', children: PREFETCH },
       { children: ANALYTICS },
+      { children: COPY },
     ],
   }),
   shellComponent: Document,
