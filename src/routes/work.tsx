@@ -18,14 +18,22 @@ function years(items: Partial<Project>[]) {
   return from === to ? from : `${from}–${to}`
 }
 
+/** Drawn, not typed: ↗ comes from a different font on each device and sits at a different height. 8px tall, centered on the title's 10px capitals. */
+function Arrow() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 8 8" className="inline size-2 align-[1px] text-muted" fill="none" stroke="currentColor">
+      <path d="M0.5 7.5 7.5 0.5M1.5 0.5H7.5V6.5" />
+    </svg>
+  )
+}
+
 /** A project's name, linked and followed by a small arrow when the project has a link. */
 function ProjectName({ project }: { project: Project }) {
   if (!project.link) return project.name
   return (
     <a href={project.link}>
       {project.name}{' '}
-      {/* \uFE0E keeps phones from drawing the arrow as an emoji. */}
-      <span aria-hidden="true" className="text-label text-muted">{'↗\uFE0E'}</span>
+      <Arrow />
     </a>
   )
 }
