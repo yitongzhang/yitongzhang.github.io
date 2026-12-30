@@ -10,9 +10,13 @@
 // character at the end of the title, which gets the icon drawn as soon as it's in.
 import up from '../../../public/favicon-keycap.svg?raw'
 
-// The same drawing 5 units shorter: the top moves down and the bottom edge stays put.
-const down = up.replace('y="2" width="30" height="29"', 'y="7" width="30" height="24"').replace('y="3"', 'y="8"')
-if (down === up) throw new Error('favicon-keycap.svg changed: update how keycap.ts presses it')
+// The same drawing 5 units shorter: the top and its letter move down and the bottom edge stays put.
+const down = up
+  .replaceAll('height="29"', 'height="24"')
+  .replace('<rect x="1" y="2" width="30"', '<rect x="1" y="7" width="30"')
+  .replace('<rect x="1" y="2" width="25"', '<rect x="1" y="7" width="25"')
+  .replace('<g>', '<g transform="translate(0 5)">')
+if (down.split('y="7"').length !== 3 || !down.includes('translate')) throw new Error('favicon-keycap.svg changed: update how keycap.ts presses it')
 
 const url = (svg: string) => 'data:image/svg+xml,' + encodeURIComponent(svg.trim())
 
@@ -74,7 +78,7 @@ const script = `if (!/Apple/.test(navigator.vendor)) {
 
 export const keycap = {
   links: [
-    { rel: 'icon', href: '/favicon.ico?v=5', sizes: '32x32' },
+    { rel: 'icon', href: '/favicon.ico?v=6', sizes: '32x32' },
     // Inlined so it's there as soon as the page is. As a file, a first visit showed Chrome's
     // globe growing to full size before the keycap replaced it.
     { rel: 'icon', type: 'image/svg+xml', href: url(up), sizes: 'any' },
