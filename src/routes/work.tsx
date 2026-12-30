@@ -25,36 +25,45 @@ function ProjectName({ project }: { project: Project }) {
     <a href={project.link}>
       {project.name}{' '}
       {/* \uFE0E keeps phones from drawing the arrow as an emoji if the label font hasn't loaded. */}
-      <span aria-hidden="true" className="text-label text-muted">{'↗\uFE0E'}</span>
+      <span aria-hidden="true" className="text-label leading-none text-muted">{'↗\uFE0E'}</span>
     </a>
   )
 }
 
 /** Dates on the left, everything else on the right. */
-function Row({ date, children }: { date: string; children: ReactNode }) {
+function Row({ date, className = 'mt-10', children }: { date: string; className?: string; children: ReactNode }) {
   return (
-    <section className="mt-10 grid grid-cols-[115px_1fr] items-baseline sm:grid-cols-[130px_1fr]">
+    <div className={`${className} grid grid-cols-[115px_1fr] items-baseline sm:grid-cols-[130px_1fr]`}>
       <span className="text-label text-muted">{date}</span>
       <div>{children}</div>
-    </section>
+    </div>
   )
 }
 
-function ExperienceRow({ item }: { item: Experience }) {
+function ProjectRow({ project, className }: { project: Project; className?: string }) {
+  return (
+    <Row date={years([project])} className={className}>
+      <h3 className="mt-0">
+        <ProjectName project={project} />
+      </h3>
+      <p className="mb-0">{project.description}</p>
+    </Row>
+  )
+}
+
+/** The job, then its projects, closer together than two jobs are. */
+function ExperienceRows({ item }: { item: Experience }) {
   const projects = item.projects ?? []
   return (
-    <Row date={years([item, ...projects])}>
-      <h2 className="mt-0">{item.company ? `${item.job} at ${item.company}` : item.job}</h2>
-      {item.description && <p className="last:mb-0">{item.description}</p>}
+    <section>
+      <Row date={years([item, ...projects])}>
+        <h2 className="mt-0">{item.company ? `${item.job} at ${item.company}` : item.job}</h2>
+        {item.description && <p className="mb-0">{item.description}</p>}
+      </Row>
       {projects.map((project) => (
-        <section key={project.name} className="mt-7">
-          <h3 className="mt-0 mb-1">
-            <ProjectName project={project} /> <span className="ml-1 whitespace-nowrap text-label text-muted">{years([project])}</span>
-          </h3>
-          <p className="mb-0">{project.description}</p>
-        </section>
+        <ProjectRow key={project.name} project={project} className="mt-7" />
       ))}
-    </Row>
+    </section>
   )
 }
 
@@ -64,16 +73,11 @@ function Work() {
     <Page current="/work">
       <h1>Work</h1>
       {experience.map((item) => (
-        <ExperienceRow key={item.company ?? item.job} item={item} />
+        <ExperienceRows key={item.company ?? item.job} item={item} />
       ))}
       <h2 className="mt-12 mb-6">Projects</h2>
       {projects.map((project) => (
-        <Row key={project.name} date={years([project])}>
-          <h3 className="mt-0">
-            <ProjectName project={project} />
-          </h3>
-          <p className="mb-0">{project.description}</p>
-        </Row>
+        <ProjectRow key={project.name} project={project} />
       ))}
     </Page>
   )
