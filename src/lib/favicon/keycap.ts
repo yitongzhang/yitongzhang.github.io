@@ -22,20 +22,24 @@ const script = `if (!/Apple/.test(navigator.vendor)) {
   const link = document.createElement('link')
   link.rel = 'icon'
   const held = new Set()
-  let isDown = false, pressedAt, downTimer, upTimer, repaints = 0
+  let isDown = false, pressedAt, downTimer, upTimer, repaintUntil = 0, marked = false
   const repaint = () => {
-    document.title = --repaints % 2 ? title + '\\u200b' : title
-    if (repaints) requestAnimationFrame(repaint)
+    const more = performance.now() < repaintUntil
+    marked = more && !marked
+    document.title = marked ? title + '\\u200b' : title
+    if (more) requestAnimationFrame(repaint)
+    else repaintUntil = 0
   }
   const show = (down) => {
     if (down === isDown) return
     isDown = down
     link.href = down ? '${url(down)}' : '${url(up)}'
-    if (!link.isConnected) document.head.append(link)
+    // The page's own icons have to go first, or Chrome ignores the first press.
     document.querySelectorAll('link[rel=icon]').forEach((other) => other === link || other.remove())
+    if (!link.isConnected) document.head.append(link)
     if (chrome) {
-      if (!repaints) requestAnimationFrame(repaint)
-      repaints = 6
+      if (!repaintUntil) requestAnimationFrame(repaint)
+      repaintUntil = performance.now() + 150
     }
   }
   const release = () => {
