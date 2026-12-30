@@ -35,3 +35,4 @@ npm run deploy       # build and deploy with wrangler
 - Never change a post's `permalink`, and never remove or edit an `old_permalink`. New posts set only `permalink: /post-name`.
 - Feed links and ids use `old_permalink` when a post has one, so readers don't see old posts as new. Ids drop the `.html`. Don't change `SITE_URL`.
 - `tests/fixtures/` is a frozen snapshot of the old site. Don't regenerate it from the new one.
+- `public/2021/` is a frozen copy of the 2021 design, served at `/2021/`. It has its own styles, scripts and images, so changes to the current site don't affect it. Don't edit it.
