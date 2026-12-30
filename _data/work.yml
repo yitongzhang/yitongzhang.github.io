@@ -1,20 +1,20 @@
 - name: Runner
   company: Runner
-  description: I cofounded Runner, which makes AI agents that give every customer 1:1 attention. Each agent works with one customer over email, text or phone, on jobs like onboarding and collections.
+  description: I co-founded Runner. We make an AI agent that collects bad debt. Yes, really. It's pretty amazing actually
   startDate: 2026-01-01
   endDate: Now
   images: [assets/img/screenshot-runner.jpg]
 
 - name: Agora
   company: Agora
-  description: I cofounded Agora – a public governance infrastructure product for onchain communities who really care about doing things right. 
+  description: I co-founded Agora – a public governance infrastructure product for onchain communities who really care about doing things right. 
   startDate: 2022-06-01
   endDate: Now
   images: [assets/img/screenshot-agora.jpg]
 
 - name: Vector DAO
   company: Vector DAO
-  description: I cofounded Vector DAO, a collective of designers in crypto. Our mission is to accelerate the mainstream adoption of crypto protocols through design and investment.
+  description: I co-founded Vector DAO, a collective of designers in crypto. Our mission is to accelerate the mainstream adoption of crypto protocols through design and investment.
   startDate: 2021-09-01
   endDate: Now
   images: [assets/img/screenshot-vector.jpg]
