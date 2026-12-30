@@ -26,7 +26,7 @@ export function Page({ current, footnote, children }: { current?: string; footno
       </Container>
       <Container as="main">{children}</Container>
       <Container as="footer" className="mt-12">
-        <p className="text-caption text-muted">
+        <p className="text-label text-muted">
           {footnote && <>{footnote} </>}
           This blog rarely updates. Subscribe to get new posts via <a href="/feed.xml">RSS</a>. Find me elsewhere on <a href="https://twitter.com/zhayitong">Twitter</a>, <a href="https://github.com/yitongzhang">Github</a>, and{' '}
           <a href="https://www.linkedin.com/in/yitongzhang/">Linkedin</a>. Email me at zha.yitong@gmail.com, especially about HCI, design tooling, game design, crypto,

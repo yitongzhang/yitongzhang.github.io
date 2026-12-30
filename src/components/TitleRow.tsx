@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 export function TitleRow({ title, date }: { title: ReactNode; date: ReactNode }) {
   return (
     <div className="mt-10 mb-1">
-      <h2 className="inline">{title}</h2> <span className="ml-1 whitespace-nowrap text-caption text-muted">{date}</span>
+      <h2 className="inline">{title}</h2> <span className="ml-1 whitespace-nowrap text-label text-muted">{date}</span>
     </div>
   )
 }
