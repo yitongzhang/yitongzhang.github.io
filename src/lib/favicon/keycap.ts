@@ -76,7 +76,7 @@ const script = `if (!/Apple/.test(navigator.vendor)) {
 
 export const keycap = {
   links: [
-    { rel: 'icon', href: '/favicon.ico?v=8', sizes: '32x32' },
+    { rel: 'icon', href: '/favicon.ico?v=9', sizes: '32x32' },
     // Inlined so it's there as soon as the page is. As a file, a first visit showed Chrome's
     // globe growing to full size before the keycap replaced it.
     { rel: 'icon', type: 'image/svg+xml', href: url(up), sizes: 'any' },
