@@ -11,7 +11,7 @@ export type Project = {
   endDate: string // a date, or "Now"
   images: string[]
 }
-export type Experience = { name: string; projects?: Project[] } & Partial<Project>
+export type Experience = { job: string; company?: string; projects?: Project[] } & Partial<Omit<Project, 'name'>>
 export type Work = { experience: Experience[]; projects: Project[] }
 
 export const navigation: NavItem[] = parse(navigationYml)

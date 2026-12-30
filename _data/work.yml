@@ -1,13 +1,17 @@
-# Work page. An experience can have its own description, a list of projects, or both.
+# Work page. An experience is a job at a company, shown as "job at company", then its projects.
+# It can also have a description of its own, shown before the projects.
 # Its dates cover everything in it, so one with only projects needs no dates of its own.
 experience:
-  - name: Runner
-    company: Runner
-    description: I co-founded Runner. We make an AI agent that collects bad debt. Yes, really. It's pretty amazing actually
-    startDate: 2026-01-01
-    endDate: Now
-    images: [assets/img/screenshot-runner.jpg]
+  - job: Co-founder
+    company: ArgoNavis Inc.
     projects:
+      - name: Runner
+        company: Runner
+        description: I co-founded Runner. We make an AI agent that collects bad debt. Yes, really. It's pretty amazing actually
+        startDate: 2026-01-01
+        endDate: Now
+        images: [assets/img/screenshot-runner.jpg]
+
       - name: Agora
         company: Agora
         description: I co-founded Agora – a public governance infrastructure product for onchain communities who really care about doing things right.
@@ -15,37 +19,38 @@ experience:
         endDate: Now
         images: [assets/img/screenshot-agora.jpg]
 
-  - name: Staff Product Designer at Coinbase
+  - job: Staff Product Designer
+    company: Coinbase
     projects:
-      - name: Coinbase speculative projects
+      - name: Speculative projects
         company: Coinbase
         description: After my stint on design systems, I spent a year working on various speculative projects. Some of which, like ETH2 staking, have shipped, while others remain in the works. I hope to share them here one day.
         startDate: 2021-01-01
         endDate: 2021-02-04
         images: [assets/img/screenshot-cbmor.jpg]
 
-      - name: Coinbase Design System
+      - name: Design System
         company: Coinbase
         description: Right after the the mobile rewrite, I worked on the design system supporting the new app. This work has since been taken over by a larger team, and is growing to encompass all Coinbase products.
         startDate: 2020-03-01
         endDate: 2020-12-31
         images: [assets/img/screenshot-ds.jpg]
 
-      - name: Coinbase mobile rewrite
+      - name: Mobile rewrite
         company: Coinbase
         description: For six months, I PM'ed the react native rewrite of the Coinbase Android app. We also used this opportunity to greenfield a new design system, which later became my whole focus.
         startDate: 2020-01-09
         endDate: 2020-07-09
         images: [assets/img/screenshot-rn.jpg]
 
-      - name: Coinbase core product
+      - name: Core product
         company: Coinbase
         description: I worked on the consumer core product team at Coinbase, and its predecessor team before that. During my two years there, our team was focused on trading, engagement, and architecture – which meant we got to work on almost every feature in the logged in experience.
         startDate: 2018-03-01
         endDate: 2020-01-09
         images: [assets/img/screenshot-core.jpg]
 
-  - name: Client work
+  - job: Client work
     projects:
       - name: Google Grasshopper
         company: O/M Studio
@@ -68,8 +73,8 @@ experience:
         endDate: 2017-09-01
         images: [assets/img/screenshot-sb.jpg]
 
-  - name: Hemingly
-    company: Yitong & Charlie
+  - job: Co-founder
+    company: Hemingly
     description: Hemingly was a startup I co-founded to help companies get their paperwork done quickly and cheaply. We built a hiring, training and distribution system to manage a global workforce.
     startDate: 2014-05-01
     endDate: 2015-12-01

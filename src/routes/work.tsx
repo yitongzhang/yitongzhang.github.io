@@ -32,7 +32,7 @@ function ExperienceRow({ item }: { item: Experience }) {
   const projects = item.projects ?? []
   return (
     <Row date={years([item, ...projects])}>
-      <h2 className="mt-0">{item.name}</h2>
+      <h2 className="mt-0">{item.company ? `${item.job} at ${item.company}` : item.job}</h2>
       {item.description && <p className="last:mb-0">{item.description}</p>}
       {projects.map((project) => (
         <section key={project.name} className="mt-7">
@@ -52,7 +52,7 @@ function Work() {
     <Page current="/work">
       <h1>Work</h1>
       {experience.map((item) => (
-        <ExperienceRow key={item.name} item={item} />
+        <ExperienceRow key={item.company ?? item.job} item={item} />
       ))}
       <h2 className="mt-12 mb-6">Projects</h2>
       {projects.map((project) => (
