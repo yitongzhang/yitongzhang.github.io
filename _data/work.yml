@@ -1,3 +1,10 @@
+- name: Runner
+  company: Runner
+  description: I cofounded Runner, which makes AI agents that give every customer 1:1 attention. Each agent works with one customer over email, text or phone, on jobs like onboarding and collections.
+  startDate: 2026-01-01
+  endDate: Now
+  images: [assets/img/screenshot-runner.jpg]
+
 - name: Agora
   company: Agora
   description: I cofounded Agora – a public governance infrastructure product for onchain communities who really care about doing things right. 
