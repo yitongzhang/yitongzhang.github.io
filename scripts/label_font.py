@@ -39,14 +39,14 @@ def arc(pen, center, start, end):
         )
 
 
-def north_east_arrow(size=1020, head=690):
+def north_east_arrow(size=1020, head=796):
     """↗ in one outline, with the letters' stroke and round ends.
 
-    Its top lines up with the capitals. Its bottom stops short of the baseline, so that it also
-    looks centered next to the larger title text, where it's mostly used.
+    Proportions follow Paper Mono, JetBrains Mono, Fragment Mono and others: a square centered on the
+    capitals, filling about 85% of the character width, with a head about 3/4 as long as each side.
     """
     r = STROKE / 2
-    left, bottom = (WIDTH - size) / 2 + r, CAPS - size + r
+    left, bottom = (WIDTH - size) / 2 + r, (CAPS - size) / 2 + r
     right, top = left + size - STROKE, bottom + size - STROKE
     diagonal = r / math.sqrt(2)
     notch = r + r * math.sqrt(2)  # from the tip to where the shaft meets the head
