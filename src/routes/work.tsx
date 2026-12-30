@@ -13,7 +13,7 @@ export const Route = createFileRoute('/work')({
 /** "2019–2022", "2022–Now", or just "2021" when it started and ended the same year. */
 function years(start: string, end: string) {
   const from = start.slice(0, 4)
-  const to = end === 'Now' ? 'Now' : end.slice(0, 4)
+  const to = end.slice(0, 4) // the year, or "Now" as it is
   return from === to ? from : `${from}–${to}`
 }
 
