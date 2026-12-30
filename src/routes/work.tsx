@@ -26,7 +26,6 @@ function Work() {
         <section key={item.name}>
           <TitleRow title={item.name} date={years(String(item.startDate), String(item.endDate))} />
           <p>{item.description}</p>
-          <img {...item.image} alt="" />
         </section>
       ))}
     </Page>
