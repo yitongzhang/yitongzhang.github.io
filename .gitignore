@@ -9,3 +9,4 @@ dist
 .dev.vars*
 !.dev.vars.example
 public/_img
+public/_share

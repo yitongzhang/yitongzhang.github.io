@@ -2,7 +2,6 @@
 // GitHub Pages). Feed entry ids are built from it, so it must not change: feed
 // readers use those ids to decide what is new.
 export const SITE_URL = 'http://zhayitong.com'
-export const OG_IMAGE = 'https://www.zhayitong.com/assets/img/ogImage.jpg'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 

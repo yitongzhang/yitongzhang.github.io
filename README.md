@@ -36,6 +36,12 @@ npm run deploy       # build and deploy with wrangler
 - Built pages are plain HTML with the CSS inside them. React is used to write them, but isn't sent to visitors. If a page ever needs to be interactive, see `StaticHead` in `src/routes/__root.tsx`.
 - Put full-size images in `public/assets` and link them as normal. `scripts/images.mjs` makes the smaller copies that pages load (in `public/_img`, not committed).
 
+## Share previews
+
+- Every page has its own: a still of its title, and a video of the title being typed. iMessage plays the video; most apps show the still. `scripts/share.mjs` makes both at build time (in `public/_share`, not committed).
+- A new post needs nothing extra. A new page needs its title in `vite.config.ts`.
+- To try them on another address, build with `SHARE_ORIGIN=https://that-address`.
+
 ## Rules that keep old links and feed readers happy
 
 - Never change a post's `permalink`, and never remove or edit an `old_permalink`. New posts set only `permalink: /post-name`.
