@@ -1,4 +1,4 @@
-import { OG_IMAGE, SITE_URL, isoMidnight } from './site'
+import { SITE_URL, isoMidnight } from './site'
 
 type Seo = {
   title: string
@@ -16,6 +16,7 @@ const SITE_NAME = 'Yitong Zhang'
  */
 export function seo({ title, path, description = SITE_NAME, post }: Seo) {
   const url = SITE_URL + path
+  const share = __SHARE__[path] // made by scripts/share.mjs
   const published = post && isoMidnight(post.ymd)
   const meta: Array<Record<string, string> | false | '' | undefined | null> = [
     description && { name: 'description', content: description },
@@ -26,12 +27,18 @@ export function seo({ title, path, description = SITE_NAME, post }: Seo) {
     description && { property: 'og:description', content: description },
     { property: 'og:url', content: url },
     { property: 'og:site_name', content: SITE_NAME },
-    { property: 'og:image', content: OG_IMAGE },
-    { property: 'og:image:width', content: '637' },
-    { property: 'og:image:height', content: '403' },
+    { property: 'og:image', content: __SHARE_ORIGIN__ + share.image },
+    { property: 'og:image:type', content: 'image/png' },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { property: 'og:image:alt', content: title },
+    { property: 'og:video', content: __SHARE_ORIGIN__ + share.video },
+    { property: 'og:video:type', content: 'video/mp4' },
+    { property: 'og:video:width', content: '1200' },
+    { property: 'og:video:height', content: '630' },
     published && { property: 'article:published_time', content: published },
     published && { property: 'article:modified_time', content: published },
-    { name: 'twitter:card', content: 'summary' },
+    { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: title },
     description && { name: 'twitter:description', content: description },
   ]

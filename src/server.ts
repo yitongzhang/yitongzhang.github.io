@@ -39,6 +39,25 @@ async function asset(env: Env, request: Request, pathname: string): Promise<Resp
   return response.ok || response.status === 304 ? response : null
 }
 
+/**
+ * Answers a request for part of a file, which Apple's video player relies on and
+ * Cloudflare's static files don't support. Only simple ranges; anything else gets the whole file.
+ */
+async function partial(request: Request, response: Response): Promise<Response> {
+  const headers = new Headers(response.headers)
+  headers.set('Accept-Ranges', 'bytes')
+  const [, from, to] = request.headers.get('Range')?.match(/^bytes=(\d*)-(\d*)$/) ?? []
+  if (request.method !== 'GET' || response.status !== 200 || !(from || to)) return new Response(response.body, { status: response.status, headers })
+
+  const file = await response.arrayBuffer()
+  const start = from ? Number(from) : Math.max(0, file.byteLength - Number(to))
+  const end = from && to ? Math.min(Number(to), file.byteLength - 1) : file.byteLength - 1
+  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${file.byteLength}` } })
+  headers.set('Content-Range', `bytes ${start}-${end}/${file.byteLength}`)
+  headers.set('Content-Length', String(end - start + 1))
+  return new Response(file.slice(start, end + 1), { status: 206, headers })
+}
+
 export async function serveLegacy(request: Request, env: Env): Promise<Response | null> {
   if (request.method !== 'GET' && request.method !== 'HEAD') return null
   const url = new URL(request.url)
@@ -48,6 +67,11 @@ export async function serveLegacy(request: Request, env: Env): Promise<Response 
   if (redirect) {
     url.pathname = redirect // keeps the query string, e.g. ?ref= on shared links
     return Response.redirect(url.toString(), 301)
+  }
+
+  if (path.startsWith('/_share/')) {
+    const file = await asset(env, request, path)
+    return file && partial(request, file)
   }
 
   const alias = ALIASES[path]
