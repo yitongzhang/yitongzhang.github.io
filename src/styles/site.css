@@ -23,7 +23,7 @@
   --color-muted: #6b6b6b;
 
   /*
-   * Type scale. Every piece of text is one of these three styles: Tailwind's own (text-xl
+   * Type scale. Every piece of text is one of these four styles: Tailwind's own (text-xl
    * and so on) are switched off so nothing drifts from the scale.
    */
   --text-*: initial;
@@ -35,12 +35,18 @@
   --text-body: 0.875rem; /* 14px: everything else */
   --text-body--line-height: 1.4;
 
+  --text-body-mono: var(--text-body); /* body, in the label font */
+  --text-body-mono--line-height: var(--text-body--line-height);
+
   --text-label: 0.75rem; /* 12px mono, with text-muted: dates, captions, footer */
   --text-label--line-height: 1.5;
 }
 
-/* Adds the font to the size and line height that text-label gets from the scale above. */
+/* Add the font to the size and line height that these get from the scale above. */
 @utility text-label {
+  font-family: var(--font-label);
+}
+@utility text-body-mono {
   font-family: var(--font-label);
 }
 
